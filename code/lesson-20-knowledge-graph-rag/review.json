@@ -1,0 +1,7 @@
+{
+  "why": "graph.py's check() flagged products-and-parts#0 (AX-200) after two repair calls: the model kept writing AX-220 for AX-200. A person read the section and fixed it by hand. Every change is listed here, and evaluate.py --reviewed applies only these.",
+  "section": "products-and-parts#0",
+  "text": "The AX-200 wired headphone is built from the DR-40 driver and the CB-35 cable with its 3.5 mm plug.",
+  "add": [["AX-200", "USES", "DR-40"], ["AX-200", "USES", "CB-35"]],
+  "remove": [["AX-220", "USES", "CB-35"]]
+}

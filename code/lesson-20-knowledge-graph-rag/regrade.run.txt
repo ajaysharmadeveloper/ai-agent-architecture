@@ -1,0 +1,38 @@
+evaluate.v1.run.txt
+  relationship rag           right  3/12   (run file said 3)
+  relationship rag_top10     right  6/12   (run file said 6)
+  relationship graph         right  1/12   (run file said 0)
+  relationship hybrid        right  1/12   (run file said 1)
+  text rag           right  6/6   (run file said 6)
+  text rag_top10     right  6/6   (run file said 6)
+  text graph         right  0/6   (run file said 0)
+  text hybrid        right  4/6   (run file said 4)
+evaluate.run.txt
+  relationship rag           right  3/12   (run file said 2)
+  relationship rag_top10     right  6/12   (run file said 5)
+  relationship graph         right  5/12   (run file said 5)
+  relationship hybrid        right  5/12   (run file said 5)
+  text rag           right  6/6   (run file said 6)
+  text rag_top10     right  6/6   (run file said 6)
+  text graph         right  0/6   (run file said 0)
+  text hybrid        right  3/6   (run file said 3)
+evaluate.query.run.txt
+  relationship graph_query   right  8/12   (run file said 8)
+  relationship hybrid_query  right  8/12   (run file said 8)
+  text graph_query   right  0/6   (run file said 0)
+  text hybrid_query  right  3/6   (run file said 3)
+evaluate.both.run.txt
+  relationship both          right  9/12   (run file said 9)
+  text both          right  6/6   (run file said 6)
+evaluate.reviewed.run.txt
+  relationship graph         right  7/12   (run file said 6)
+  relationship hybrid        right  6/12   (run file said 6)
+  relationship graph_query   right 11/12   (run file said 11)
+  relationship hybrid_query  right 11/12   (run file said 11)
+  text graph         right  0/6   (run file said 0)
+  text hybrid        right  3/6   (run file said 3)
+  text graph_query   right  0/6   (run file said 0)
+  text hybrid_query  right  3/6   (run file said 3)
+evaluate.reviewed.both.run.txt
+  relationship both          right 10/12   (run file said 10)
+  text both          right  6/6   (run file said 6)

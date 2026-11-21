@@ -1,0 +1,787 @@
+indexed 57 sections
+
+PART 1  one_search  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=1 calls=1 tokens=349 7.06s
+        search: What's the warranty on the wireless headphone that pairs with two devices at once?
+        read: warranty#0, headphones-and-speakers#2, warranty#3
+        answer: The AX-220, which pairs with two devices at once, has a 12-month warranty.
+  Q2  WRONG  found=no   searches=1 calls=1 tokens=332 2.48s
+        search: How long is the warranty on the headphone that comes with a hard carry case?
+        read: warranty#3, warranty#2, warranty#1
+        answer: The help-centre passages do not provide information about the warranty on headphones that come with a hard carry case.
+  Q3  WRONG  found=no   searches=1 calls=1 tokens=322 3.9s
+        search: How long is the warranty on the headphone that has nothing to charge?
+        read: warranty#3, warranty#4, headphones-and-speakers#0
+        answer: The AX-200 headphone has a warranty that lasts as long as the product works and is not damaged by factors such as water, falls, or using a charger above the rated voltage. Cosmetic marks do not affect the warranty.
+  Q4  RIGHT  found=yes  searches=1 calls=1 tokens=273 3.61s
+        search: My first delivery attempt failed with DEL-2140. How many more tries will the courier make?
+        read: shipping-and-delivery#4, error-codes#8, error-codes#7
+        answer: The courier will make two more delivery attempts. You should update the address details from the tracking link to ensure the next attempts are successful.
+  Q5  RIGHT  found=yes  searches=1 calls=1 tokens=367 5.66s
+        search: All three delivery attempts failed on my prepaid UPI order. How many working days until the money is back?
+        read: shipping-and-delivery#4, returns-and-refunds#2, cancellations#0
+        answer: The package is returned to our warehouse, and a prepaid order is refunded automatically once it arrives there. For orders paid online, the money goes back to the original payment method in 5 to 7 working days.
+  Q6  RIGHT  found=yes  searches=1 calls=1 tokens=381 6.8s
+        search: I got RET-3301 on my AX-220 Pro. Can I still get help, and how long from delivery is it covered?
+        read: warranty#0, error-codes#12, product-care#0
+        answer: You can still get help with your AX-220 Pro as the warranty claim may still be open. The warranty covers the AX-220 Pro for 18 months from the delivery date.
+  Q7  WRONG  found=yes  searches=1 calls=1 tokens=382 4.76s
+        search: With noise cancelling on, how many hours does the headphone with a transparency mode play, and how long is its warranty?
+        read: warranty#0, headphones-and-speakers#3, product-care#0
+        answer: The AX-220 Pro, which includes transparency mode and noise cancelling, provides up to 24 hours of playback with noise cancelling on and has an 18-month warranty.
+  Q8  RIGHT  found=yes  searches=1 calls=1 tokens=312 4.83s
+        search: Which plays longer on one charge, the heaviest headphone you sell or the party speaker?
+        read: headphones-and-speakers#5, headphones-and-speakers#8, headphones-and-speakers#7
+        answer: The heaviest headphone you sell, the AX-300, plays for up to 45 hours, which is longer than the party speaker, the BX-150, which plays for up to 24 hours.
+  Q9  RIGHT  found=yes  searches=1 calls=1 tokens=284 3.99s
+        search: What's the most I can pay in cash for one order, and which error code do I get if my order is over that?
+        read: error-codes#5, error-codes#6, payments#0
+        answer: The most you can pay in cash for one order is ₹5,000. If your order is over that amount, you will receive error code PAY-5030.
+  Q10 RIGHT  found=yes  searches=1 calls=1 tokens=353 4.93s
+        search: If I cancel one item and the rest of the order drops below the free shipping limit, how much shipping gets added?
+        read: cancellations#2, shipping-and-delivery#1, cancellations#0
+        answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items.
+  Q11 RIGHT  found=yes  searches=1 calls=1 tokens=401 8.65s
+        search: I charged my AX-220 with a 9 volt charger and now the battery is dead. Will the warranty cover it?
+        read: warranty#3, warranty#0, product-care#0
+        answer: The warranty will not cover the battery damage caused by using a charger above the rated voltage.
+  Q12 WRONG  found=no   searches=1 calls=1 tokens=354 5.26s
+        search: My earbuds are faulty but I've already opened them. What should I do, and how fast will someone reply?
+        read: exchanges#2, returns-and-refunds#5, warranty#2
+        answer: Your earbuds are a final sale item since the seal is broken, and they cannot be exchanged. If they are faulty, you can use the warranty process to get a replacement. We will reply within 24 hours.
+  Q13 WRONG  found=no   searches=1 calls=1 tokens=368 4.15s
+        search: If I return an order I bought on EMI, how long do I have, and when do the remaining instalments stop?
+        read: payments#3, returns-and-refunds#2, returns-and-refunds#1
+        answer: If you return an order bought on EMI, the refund is processed within 5 to 7 working days, and the remaining instalments stop within one billing cycle after the refund is processed.
+  Q14 RIGHT  found=yes  searches=1 calls=1 tokens=380 3.4s
+        search: How long does a full charge take on the wireless headphone without noise cancelling, and how many hours does it play?
+        read: product-care#0, warranty#0, headphones-and-speakers#2
+        answer: A full charge takes about 2 hours on the wireless headphone without noise cancelling, and it provides up to 30 hours of playback.
+
+PART 1  fetch_more  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=1 calls=1 tokens=601 4.88s
+        search: What's the warranty on the wireless headphone that pairs with two devices at once?
+        read: warranty#0, headphones-and-speakers#2, warranty#3, exchanges#2, warranty#2, returns-and-refunds#5
+        answer: The AX-220, which is the wireless headphone that pairs with two devices at once, comes with an 12-month warranty.
+  Q2  RIGHT  found=yes  searches=1 calls=1 tokens=583 5.01s
+        search: How long is the warranty on the headphone that comes with a hard carry case?
+        read: warranty#3, warranty#2, warranty#1, headphones-and-speakers#3, warranty#0, warranty#4
+        answer: The headphone that comes with a hard carry case is the AX-220 Pro, and it has an 18-month warranty.
+  Q3  WRONG  found=no   searches=1 calls=1 tokens=558 4.52s
+        search: How long is the warranty on the headphone that has nothing to charge?
+        read: warranty#3, warranty#4, headphones-and-speakers#0, product-care#0, warranty#2, error-codes#12
+        answer: The AX-200 has a warranty that lasts for 2 years from the date of purchase. Since it has nothing to charge, it is not covered by the charging-related warranty terms.
+  Q4  RIGHT  found=yes  searches=1 calls=1 tokens=522 5.1s
+        search: My first delivery attempt failed with DEL-2140. How many more tries will the courier make?
+        read: shipping-and-delivery#4, error-codes#8, error-codes#7, shipping-and-delivery#3, returns-and-refunds#4, error-codes#9
+        answer: The courier will make two more delivery attempts after the first failed one with DEL-2140. You can update the missing address details from the tracking link before the next attempt.
+  Q5  RIGHT  found=yes  searches=1 calls=1 tokens=611 4.87s
+        search: All three delivery attempts failed on my prepaid UPI order. How many working days until the money is back?
+        read: shipping-and-delivery#4, returns-and-refunds#2, cancellations#0, returns-and-refunds#3, payments#1, error-codes#5
+        answer: The package was returned to our warehouse, and a prepaid order is refunded automatically once it arrives there. For orders paid online, the money goes back to the original payment method in 5 to 7 working days.
+  Q6  RIGHT  found=yes  searches=1 calls=1 tokens=573 6.52s
+        search: I got RET-3301 on my AX-220 Pro. Can I still get help, and how long from delivery is it covered?
+        read: warranty#0, error-codes#12, product-care#0, warranty#2, error-codes#13, headphones-and-speakers#3
+        answer: The RET-3301 error indicates that the return window has closed, but you may still be able to make a warranty claim. The AX-220 Pro is covered for 18 months from the delivery date.
+  Q7  WRONG  found=yes  searches=1 calls=1 tokens=597 5.55s
+        search: With noise cancelling on, how many hours does the headphone with a transparency mode play, and how long is its warranty?
+        read: warranty#0, headphones-and-speakers#3, product-care#0, headphones-and-speakers#2, headphones-and-speakers#5, warranty#2
+        answer: The AX-220 Pro, which has noise cancelling and transparency mode, plays for up to 24 hours with noise cancelling on and comes with an 18-month warranty.
+  Q8  RIGHT  found=yes  searches=1 calls=1 tokens=556 6.24s
+        search: Which plays longer on one charge, the heaviest headphone you sell or the party speaker?
+        read: headphones-and-speakers#5, headphones-and-speakers#8, headphones-and-speakers#7, headphones-and-speakers#6, product-care#0, headphones-and-speakers#0
+        answer: The heaviest headphone you sell, the AX-300, plays for up to 45 hours, while the party speaker, the BX-150, plays for up to 24 hours. Therefore, the AX-300 plays longer on one charge.
+  Q9  RIGHT  found=yes  searches=1 calls=1 tokens=551 5.51s
+        search: What's the most I can pay in cash for one order, and which error code do I get if my order is over that?
+        read: error-codes#5, error-codes#6, payments#0, payments#2, returns-and-refunds#3, cancellations#0
+        answer: The most you can pay in cash for one order is ₹5,000. If your order is over that amount, you will get the error code PAY-5030.
+  Q10 RIGHT  found=yes  searches=1 calls=1 tokens=547 5.11s
+        search: If I cancel one item and the rest of the order drops below the free shipping limit, how much shipping gets added?
+        read: cancellations#2, shipping-and-delivery#1, cancellations#0, error-codes#6, shipping-and-delivery#4, shipping-and-delivery#2
+        answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items.
+  Q11 RIGHT  found=yes  searches=1 calls=1 tokens=623 3.17s
+        search: I charged my AX-220 with a 9 volt charger and now the battery is dead. Will the warranty cover it?
+        read: warranty#3, warranty#0, product-care#0, warranty#1, headphones-and-speakers#0, headphones-and-speakers#2
+        answer: The warranty will not cover the battery damage caused by using a charger above the rated voltage.
+  Q12 RIGHT  found=yes  searches=1 calls=1 tokens=564 5.23s
+        search: My earbuds are faulty but I've already opened them. What should I do, and how fast will someone reply?
+        read: exchanges#2, returns-and-refunds#5, warranty#2, warranty#4, error-codes#13, warranty#1
+        answer: Since the seal on your earbuds is broken, they are considered a final sale item and cannot be exchanged or returned. However, if they are faulty, you can use the warranty process. Our service partner replies within 2 working days.
+  Q13 RIGHT  found=yes  searches=1 calls=1 tokens=639 5.29s
+        search: If I return an order I bought on EMI, how long do I have, and when do the remaining instalments stop?
+        read: payments#3, returns-and-refunds#2, returns-and-refunds#1, returns-and-refunds#0, payments#1, warranty#2
+        answer: If you return an order bought on EMI, you have 30 days from the delivery date to request a refund. The remaining instalments will stop once the refund is processed and your bank cancels them within one billing cycle.
+  Q14 RIGHT  found=yes  searches=1 calls=1 tokens=596 4.59s
+        search: How long does a full charge take on the wireless headphone without noise cancelling, and how many hours does it play?
+        read: product-care#0, warranty#0, headphones-and-speakers#2, headphones-and-speakers#0, headphones-and-speakers#5, headphones-and-speakers#3
+        answer: A full charge on the wireless headphone without noise cancelling, which is the AX-220, takes about 2 hours and provides up to 30 hours of playback.
+
+PART 1  rewrite  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=1 calls=2 tokens=416 4.84s
+        search: warranty on wireless headphone that pairs with two devices at once
+        read: warranty#0, headphones-and-speakers#2, warranty#3
+        answer: The AX-220, which pairs with two devices at once, has a 12-month warranty.
+  Q2  RIGHT  found=no   searches=1 calls=2 tokens=427 5.08s
+        search: warranty duration for headphones with hard carry case
+        read: warranty#0, warranty#2, warranty#3
+        answer: The warranty on the headphone that comes with a hard carry case is 18 months, as it refers to the AX-220 Pro model, which includes a noise-cancelling feature.
+  Q3  RIGHT  found=no   searches=1 calls=2 tokens=420 5.38s
+        search: warranty period for headphones with no charging port
+        read: warranty#0, exchanges#2, warranty#3
+        answer: The warranty on the headphone that has nothing to charge is 6 months, as it refers to the wired model, the AX-200.
+  Q4  RIGHT  found=yes  searches=1 calls=2 tokens=346 5.91s
+        search: How many more delivery attempts will the courier make after a failed DEL-2140?
+        read: shipping-and-delivery#4, error-codes#8, error-codes#7
+        answer: The courier will make two more delivery attempts. You should update the address details from the tracking link to ensure the next attempts are successful.
+  Q5  RIGHT  found=yes  searches=1 calls=2 tokens=440 4.6s
+        search: how many working days until refund for failed prepaid upi delivery attempts
+        read: shipping-and-delivery#4, returns-and-refunds#2, cancellations#0
+        answer: The package is returned to our warehouse, and a prepaid order is refunded automatically once it arrives there. For orders paid online, the money goes back to the original payment method in 5 to 7 working days.
+  Q6  RIGHT  found=yes  searches=1 calls=2 tokens=424 4.7s
+        search: RET-3301 AX-220 Pro warranty coverage duration
+        read: warranty#0, error-codes#12, headphones-and-speakers#3
+        answer: You can still get help with your RET-3301 error, but the return window has closed. Your AX-220 Pro is covered for 18 months from the delivery date.
+  Q7  WRONG  found=no   searches=1 calls=2 tokens=435 5.15s
+        search: how many hours does the headphone with transparency mode last and what is its warranty period
+        read: warranty#0, exchanges#2, headphones-and-speakers#5
+        answer: The passage does not provide information about the battery life of the headphone with noise cancelling and transparency mode. The warranty for the AX-220 Pro, which includes noise cancelling, is 18 months.
+  Q8  RIGHT  found=yes  searches=1 calls=2 tokens=381 5.39s
+        search: Which plays longer on one charge, the heaviest headphone you sell or the party speaker?
+        read: headphones-and-speakers#5, headphones-and-speakers#8, headphones-and-speakers#7
+        answer: The heaviest headphone you sell, the AX-300, plays for up to 45 hours, which is longer than the party speaker, the BX-150, which plays for up to 24 hours.
+  Q9  WRONG  found=no   searches=1 calls=2 tokens=341 6.16s
+        search: maximum cash payment per order and error code for exceeding it
+        read: error-codes#5, payments#2, error-codes#6
+        answer: The most you can pay in cash for one order is up to the cash on delivery limit, which varies by pin code. If your order is over this limit, you will receive the error code PAY-5030.
+  Q10 RIGHT  found=yes  searches=1 calls=2 tokens=374 5.03s
+        search: how much shipping is added if the order drops below free shipping limit after canceling an item
+        read: cancellations#2, shipping-and-delivery#1, error-codes#6
+        answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items.
+  Q11 RIGHT  found=yes  searches=1 calls=2 tokens=479 4.04s
+        search: AX-220 battery dead after using 9 volt charger warranty coverage
+        read: warranty#0, product-care#0, warranty#3
+        answer: The warranty will not cover the battery issue because using a charger above the rated voltage voids the warranty.
+  Q12 WRONG  found=no   searches=1 calls=2 tokens=407 4.13s
+        search: how to proceed with faulty earbuds already opened and response time for assistance
+        read: exchanges#2, returns-and-refunds#5, error-codes#13
+        answer: If your earbuds are faulty but you've already opened them, you should use the warranty process to get a replacement. Unfortunately, we cannot provide a specific timeframe for replies.
+  Q13 WRONG  found=no   searches=1 calls=2 tokens=445 5.74s
+        search: how long do i have to return an order bought on emi and when do the remaining instalments stop
+        read: payments#3, returns-and-refunds#1, returns-and-refunds#2
+        answer: If you return an order bought on EMI, the refund is processed once the package is scanned back at our warehouse, and the remaining instalments stop after your bank cancels them within one billing cycle.
+  Q14 RIGHT  found=yes  searches=1 calls=2 tokens=454 3.79s
+        search: how long does a full charge take on the wireless headphone without noise cancelling and how many hours does it play
+        read: product-care#0, warranty#0, headphones-and-speakers#2
+        answer: A full charge takes about 2 hours on the wireless headphone without noise cancelling, and it provides up to 30 hours of playback.
+
+PART 1  plan  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=2 calls=2 tokens=521 4.94s
+        search: warranty on wireless headphone
+        search: wireless headphone pairs with two devices
+        read: warranty#0, warranty#3, headphones-and-speakers#2, headphones-and-speakers#4
+        answer: The wireless headphone that pairs with two devices at once is the AX-220, and it comes with a 12-month warranty.
+  Q2  RIGHT  found=no   searches=2 calls=2 tokens=535 4.61s
+        search: warranty on headphone
+        search: warranty with hard carry case
+        read: warranty#0, warranty#3, warranty#4, warranty#2
+        answer: The warranty on the headphone that comes with a hard carry case is 18 months, as it refers to the AX-220 Pro model, which has noise cancelling and is covered for 18 months.
+  Q3  RIGHT  found=yes  searches=2 calls=2 tokens=705 3.97s
+        search: warranty on headphone
+        search: headphone nothing to charge
+        read: warranty#0, warranty#3, warranty#4, headphones-and-speakers#0, product-care#0, headphones-and-speakers#8
+        answer: The AX-200 has a 6-month warranty. It has nothing to charge because it is a wired headphone.
+  Q4  RIGHT  found=yes  searches=2 calls=2 tokens=444 4.69s
+        search: DEL-2140 error code meaning
+        search: Courier retry attempts after DEL-2140
+        read: error-codes#8, payments#2, error-codes#7, shipping-and-delivery#4
+        answer: The courier will make two more delivery attempts on separate working days after the first failed attempt.
+  Q5  WRONG  found=no   searches=2 calls=2 tokens=625 6.03s
+        search: failed delivery attempts prepaid UPI
+        search: refund timeline failed delivery
+        read: shipping-and-delivery#4, error-codes#5, error-codes#2, returns-and-refunds#0, returns-and-refunds#3
+        answer: The package is returned to our warehouse, and a prepaid order is refunded automatically once it arrives there. The refund will be processed once the package is received, but the exact number of working days is not specified in the help-centre passages.
+  Q6  RIGHT  found=yes  searches=2 calls=2 tokens=562 6.86s
+        search: RET-3301 error code AX-220 Pro
+        search: AX-220 Pro warranty period from delivery
+        read: headphones-and-speakers#3, error-codes#12, product-care#0, warranty#0
+        answer: The RET-3301 error indicates that the return window has closed, but you may still be able to make a warranty claim. The AX-220 Pro is covered for 18 months from the delivery date.
+  Q7  RIGHT  found=no   searches=2 calls=2 tokens=657 5.42s
+        search: headphone battery life with noise cancelling
+        search: headphone warranty period
+        read: product-care#0, headphones-and-speakers#5, warranty#0, warranty#3, warranty#2
+        answer: The AX-220 Pro, which has noise cancelling, provides up to 24 hours of playback with transparency mode on, and its warranty is 18 months.
+  Q8  RIGHT  found=yes  searches=2 calls=2 tokens=625 6.32s
+        search: battery life of heaviest headphone
+        search: battery life of party speaker
+        read: headphones-and-speakers#5, headphones-and-speakers#4, headphones-and-speakers#0, headphones-and-speakers#8, headphones-and-speakers#6, headphones-and-speakers#7
+        answer: The heaviest headphone you sell, the AX-300, plays for up to 45 hours, while the party speaker, the BX-150, plays for up to 24 hours. The AX-300 plays longer on one charge.
+  Q9  RIGHT  found=yes  searches=2 calls=2 tokens=451 5.22s
+        search: maximum cash payment per order
+        search: error code for order exceeding cash limit
+        read: payments#0, error-codes#5, error-codes#6, error-codes#12
+        answer: The most you can pay in cash for one order is ₹5,000. If your order is over that amount, you will receive error code PAY-5030.
+  Q10 RIGHT  found=yes  searches=2 calls=2 tokens=407 4.76s
+        search: free shipping limit
+        search: shipping cost if order drops below free shipping limit
+        read: shipping-and-delivery#1, cancellations#2, error-codes#6
+        answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items.
+  Q11 RIGHT  found=yes  searches=2 calls=2 tokens=587 4.37s
+        search: AX-220 battery warranty coverage
+        search: 9 volt charger damage warranty
+        read: warranty#0, warranty#3, product-care#0, warranty#2
+        answer: The warranty will not cover the battery issue because using a charger above the rated voltage (5 volts) voids the warranty.
+  Q12 RIGHT  found=yes  searches=2 calls=2 tokens=676 5.34s
+        search: how to reply to customer inquiry
+        search: faulty earbuds customer support response time
+        read: warranty#4, error-codes#9, returns-and-refunds#3, exchanges#2, returns-and-refunds#5, error-codes#12
+        answer: You should use the warranty process. Our service partner replies within 2 working days.
+  Q13 WRONG  found=no   searches=2 calls=2 tokens=590 5.18s
+        search: return policy duration for EMI orders
+        search: when do remaining instalments stop after return
+        read: payments#3, account-and-orders#2, returns-and-refunds#1, cancellations#1, error-codes#12
+        answer: If you return an order bought on EMI, you have one billing cycle for the refund to be processed, and the remaining instalments will stop once the refund is processed.
+  Q14 RIGHT  found=yes  searches=2 calls=2 tokens=487 4.12s
+        search: charging time for wireless headphone without noise cancelling
+        search: battery life of wireless headphone without noise cancelling
+        read: warranty#0, product-care#0, headphones-and-speakers#2
+        answer: A full charge on the wireless headphone without noise cancelling takes about 2 hours and provides up to 30 hours of playback.
+
+PART 1  agent  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=1 calls=2 tokens=845 6.42s
+        search: warranty on wireless headphone
+        read: warranty#0, warranty#3, headphones-and-speakers#2
+        answer: The AX-220 wireless headphone, which pairs with two devices at once, comes with a 12-month warranty. The warranty covers faults in the drivers, battery, and charging port.
+  Q2  RIGHT  found=no   searches=1 calls=2 tokens=855 5.79s
+        search: warranty on headphones with hard case
+        read: warranty#0, exchanges#2, warranty#3
+        answer: The headphone that comes with a hard carry case is the AX-220 Pro model, which has an 18-month warranty. The warranty period starts on the delivery date and covers faults in the drivers, battery, and charging port.
+  Q3  WRONG  found=no   searches=1 calls=2 tokens=855 6.84s
+        search: warranty on headphone with nothing to charge
+        read: warranty#3, warranty#4, warranty#0
+        answer: The warranty period for the headphone that has nothing to charge depends on the model. If it is the AX-220 wireless model, the warranty is 12 months. If it is the AX-220 Pro with noise cancelling, the warranty is 18 months. The period starts on the delivery date.
+  Q4  WRONG  found=no   searches=1 calls=2 tokens=748 4.79s
+        search: DEL-2140
+        read: error-codes#8, error-codes#9, error-codes#7
+        answer: The courier will make one more delivery attempt after you add the missing address details from the tracking link. If it still fails, you'll need to contact customer support for further assistance.
+  Q5  WRONG  found=no   searches=1 calls=2 tokens=917 5.58s
+        search: prepaid UPI order refund timeline
+        read: cancellations#0, returns-and-refunds#0, returns-and-refunds#3
+        answer: The refund for your prepaid UPI order will reach you within 2 working days. Since all delivery attempts have failed, the refund process will start once the order is marked as canceled.
+  Q6  WRONG  found=no   searches=1 calls=2 tokens=862 6.59s
+        search: RET-3301 AX-220 Pro
+        read: headphones-and-speakers#3, product-care#0, headphones-and-speakers#2
+        answer: The RET-3301 is not mentioned in the search results, so I don't have specific information about it. However, the AX-220 Pro is covered under warranty for a period of 2 years from the date of delivery. If you need further assistance, please contact customer support.
+  Q7  RIGHT  found=no   searches=1 calls=2 tokens=899 5.46s
+        search: noise cancelling headphone battery life and warranty
+        read: warranty#0, product-care#0, headphones-and-speakers#5
+        answer: The AX-220 Pro, which has noise cancelling, provides up to 24 hours of playback with transparency mode enabled. Its warranty is 18 months from the delivery date.
+  Q8  WRONG  found=no   searches=1 calls=2 tokens=806 5.01s
+        search: battery life of headphones and speakers
+        read: headphones-and-speakers#5, headphones-and-speakers#4, headphones-and-speakers#6
+        answer: The heaviest headphone we sell, the AX-300, lasts up to 45 hours on a single charge, which is longer than the BX-100 speaker's 10 hours.
+  Q9  WRONG  found=no   searches=1 calls=2 tokens=771 5.3s
+        search: cash payment limit and error code
+        read: error-codes#6, payments#2, error-codes#5
+        answer: The maximum cash payment limit for one order is not explicitly stated, but if your order exceeds this limit, you will receive the error code **PAY-5030**, which indicates that the order total is above the cash on delivery limit.
+  Q10 RIGHT  found=yes  searches=1 calls=2 tokens=807 5.65s
+        search: shipping cost if order drops below free shipping limit
+        read: shipping-and-delivery#1, cancellations#2, error-codes#6
+        answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items. The new total, including the shipping fee, is shown before you confirm the cancellation.
+  Q11 RIGHT  found=no   searches=1 calls=2 tokens=879 5.8s
+        search: warranty coverage for dead battery
+        read: warranty#3, warranty#0, warranty#2
+        answer: The warranty for your AX-220 does not cover damage caused by charging with a charger above the rated voltage. Since you used a 9-volt charger, which is above the rated voltage, the warranty will not cover the dead battery.
+  Q12 WRONG  found=no   searches=1 calls=2 tokens=838 6.39s
+        search: faulty earbuds already opened
+        read: returns-and-refunds#5, exchanges#2, error-codes#13
+        answer: Your earbuds are considered a final sale item since the seal is broken, and they cannot be returned or exchanged. If they are faulty, you should use the warranty process to get a replacement. The response time for warranty claims typically takes 5-7 business days, depending on the processing time.
+  Q13 WRONG  found=no   searches=1 calls=2 tokens=851 8.72s
+        search: return order EMI
+        read: payments#3, cancellations#0, cancellations#1
+        answer: If you return an order bought on EMI, the full amount is refunded to your card, and your bank cancels the remaining instalments within one billing cycle.
+  Q14 RIGHT  found=yes  searches=1 calls=2 tokens=886 8.36s
+        search: full charge time wireless headphone without noise cancelling
+        read: product-care#0, headphones-and-speakers#2, warranty#0
+        answer: A full charge for the wireless headphone without noise cancelling (AX-220) takes about 2 hours and provides up to 30 hours of playback.
+
+PART 1  agent_check  on 14 multi-hop questions
+  Q1  RIGHT  found=yes  searches=1 calls=3 tokens=1535 17.31s
+        search: warranty on wireless headphone
+        read: warranty#0, warranty#3, headphones-and-speakers#2
+        answer: - The AX-220 wireless headphone pairs with two devices at once: **headphones-and-speakers#2**
+- The AX-220 has a 12-month warranty: **warranty#0**
+- The warranty covers faults in the drivers, battery, and charging port: **warranty#0**
+
+All facts are covered. The AX-220 wireless headphone, which pairs with two devices at once, comes with a 12-month warranty. The warranty covers faults in the drivers, battery, and charging port.
+  Q2  RIGHT  found=no   searches=1 calls=3 tokens=1564 16.98s
+        search: warranty on headphones with hard case
+        read: warranty#0, exchanges#2, warranty#3
+        answer: - The headphone that comes with a hard carry case is the AX-220 Pro model. (warranty#0)
+- The AX-220 Pro model has an 18-month warranty. (warranty#0)
+- The warranty period starts on the delivery date. (warranty#0)
+- The warranty covers faults in the drivers, battery, and charging port. (warranty#0)
+
+All facts are covered. The headphone that comes with a hard carry case is the AX-220 Pro model, which has an 18-month warranty starting from the delivery date. The warranty covers faults in the drivers, battery, and charging port.
+  Q3  WRONG  found=no   searches=1 calls=3 tokens=1583 20.04s
+        search: warranty on headphone with nothing to charge
+        read: warranty#3, warranty#4, warranty#0
+        answer: - The warranty period for the headphone that has nothing to charge depends on the model: **warranty#0**
+- If it is the AX-220 wireless model, the warranty is 12 months: **warranty#0**
+- If it is the AX-220 Pro with noise cancelling, the warranty is 18 months: **warranty#0**
+- The period starts on the delivery date: **warranty#0**
+
+Every fact is covered. Final answer: The warranty period for the headphone that has nothing to charge depends on the model. If it is the AX-220 wireless model, the warranty is 12 months. If it is the AX-220 Pro with noise cancelling, the warranty is 18 months. The period starts on the delivery date.
+  Q4  WRONG  found=no   searches=1 calls=3 tokens=1331 12.3s
+        search: DEL-2140
+        read: error-codes#8, error-codes#9, error-codes#7
+        answer: - The courier will make one more delivery attempt after adding missing address details: **error-codes#8**
+- If the attempt fails, the customer needs to contact customer support: **error-codes#8**
+
+Every fact is covered. The final answer is: The courier will make one more delivery attempt after you add the missing address details from the tracking link. If it still fails, you'll need to contact customer support for further assistance.
+  Q5  WRONG  found=no   searches=1 calls=3 tokens=1670 13.5s
+        search: prepaid UPI order refund timeline
+        read: cancellations#0, returns-and-refunds#0, returns-and-refunds#3
+        answer: - The refund for a prepaid order is started at once and reaches the customer within 2 working days. (Section id: cancellations#0)
+- The refund process for a prepaid order starts once the order is marked as canceled. (Section id: cancellations#0)
+
+Every fact is covered. The refund for your prepaid UPI order will reach you within 2 working days once the order is marked as canceled.
+  Q6  WRONG  found=no   searches=1 calls=3 tokens=1575 17.82s
+        search: RET-3301 AX-220 Pro
+        read: headphones-and-speakers#3, product-care#0, headphones-and-speakers#2
+        answer: - The AX-220 Pro is covered under warranty for a period of 2 years from the date of delivery. (Section ID: headphones-and-speakers#3)
+- The RET-3301 is not mentioned in the search results. (Section ID: None)
+
+Since the RET-3301 is not mentioned in the search results, I cannot provide specific information about it. However, the AX-220 Pro is covered under warranty for 2 years from the date of delivery. If you need further assistance, please contact customer support.
+  Q7  RIGHT  found=no   searches=1 calls=3 tokens=1634 16.44s
+        search: noise cancelling headphone battery life and warranty
+        read: warranty#0, product-care#0, headphones-and-speakers#5
+        answer: - "The AX-220 Pro, the wireless model with noise cancelling, is covered for 18 months." (from warranty#0)
+- "The AX-220 Pro ... gives up to 24 hours of playback on the AX-220 Pro with noise cancelling on." (from product-care#0)
+
+All facts are covered. The AX-220 Pro, which has noise cancelling, provides up to 24 hours of playback with transparency mode enabled. Its warranty is 18 months from the delivery date.
+  Q8  WRONG  found=no   searches=1 calls=3 tokens=1458 14.59s
+        search: battery life of headphones and speakers
+        read: headphones-and-speakers#5, headphones-and-speakers#4, headphones-and-speakers#6
+        answer: - The AX-300 is the heaviest headphone we sell (section #5).
+- The AX-300 has a battery life of up to 45 hours (section #5).
+- The BX-100 is a speaker that plays for up to 10 hours (section #6).
+
+All facts are covered. The heaviest headphone we sell, the AX-300, lasts up to 45 hours on a single charge, which is longer than the BX-100 speaker's 10 hours.
+  Q9  WRONG  found=no   searches=1 calls=3 tokens=1385 11.57s
+        search: cash payment limit and error code
+        read: error-codes#6, payments#2, error-codes#5
+        answer: - The maximum cash payment limit for one order: Not explicitly stated in the search results. (No section id)
+- The error code for an order over the cash limit: **PAY-5030** (from error-codes#6)
+
+Since the maximum cash payment limit is not stated in the search results, I cannot provide that fact. I need to call the search tool for it now.
+  Q10 RIGHT  found=yes  searches=1 calls=3 tokens=1461 15.28s
+        search: shipping cost if order drops below free shipping limit
+        read: shipping-and-delivery#1, cancellations#2, error-codes#6
+        answer: - A flat shipping fee of ₹49 is added if the order drops below the free shipping limit: [shipping-and-delivery#1]
+- If you cancel one item and the rest of the order drops below the free shipping limit, the shipping fee is added to what remains, and the new total is shown before you confirm: [cancellations#2]
+
+Every fact is covered. Final answer: If you cancel one item and the rest of the order drops below the free shipping limit, a flat shipping fee of ₹49 is added to the remaining items, and the new total is shown before you confirm.
+  Q11 RIGHT  found=no   searches=1 calls=3 tokens=1602 13.96s
+        search: warranty coverage for dead battery
+        read: warranty#3, warranty#0, warranty#2
+        answer: - The AX-220 has a 12-month warranty covering faults in the battery. (warranty#0)
+- The warranty does not cover damage caused by charging with a charger above the rated voltage. (warranty#3)
+
+Final answer: The warranty for your AX-220 does not cover damage caused by charging with a charger above the rated voltage. Since you used a 9-volt charger, the warranty will not cover the dead battery.
+  Q12 RIGHT  found=yes  searches=2 calls=4 tokens=2544 24.96s
+        search: faulty earbuds already opened
+        search: warranty response time
+        read: returns-and-refunds#5, exchanges#2, error-codes#13, warranty#4, warranty#3, error-codes#12
+        answer: 1. Earbuds with a broken seal cannot be returned or exchanged (section id: returns-and-refunds#5).  
+2. Faulty earbuds with a broken seal should be handled through the warranty process (section id: returns-and-refunds#5).  
+3. The service partner replies within 2 working days after a warranty claim is made (section id: warranty#4).  
+
+Final answer: Since your earbuds have a broken seal, they are considered a final sale item and cannot be returned or exchanged. However, you can make a warranty claim, and our service partner will reply within 2 working days.
+  Q13 WRONG  found=no   searches=1 calls=3 tokens=1530 10.87s
+        search: return order EMI
+        read: payments#3, cancellations#0, cancellations#1
+        answer: - The full amount is refunded to the card: [payments#3]
+- The bank cancels the remaining instalments within one billing cycle: [payments#3]
+
+Every fact is covered. Final answer: If you return an order bought on EMI, the full amount is refunded to your card, and your bank cancels the remaining instalments within one billing cycle.
+  Q14 RIGHT  found=yes  searches=1 calls=3 tokens=1603 12.64s
+        search: full charge time wireless headphone without noise cancelling
+        read: product-care#0, headphones-and-speakers#2, warranty#0
+        answer: - Full charge time for the wireless headphone without noise cancelling: 2 hours (from section [product-care#0]).
+- Playback time on a full charge for the wireless headphone without noise cancelling: up to 30 hours (from section [product-care#0]).
+
+Every fact is covered. Final answer: A full charge for the wireless headphone without noise cancelling takes about 2 hours and provides up to 30 hours of playback.
+
+PART 2  one_search  on 22 single-hop questions (lesson 18's set)
+  Q1  RIGHT  found=yes  searches=1 calls=1 tokens=393 5.13s
+        search: I paid cash on delivery. How do I get my refund and how long does it take?
+        read: returns-and-refunds#3, returns-and-refunds#2, cancellations#0
+        answer: For cash on delivery orders, after the return is picked up, you will receive a secure link via SMS. Enter your bank account number and IFSC code through the link, and the refund will be sent by bank transfer, taking 7 to 10 working days to reach you.
+  Q2  RIGHT  found=yes  searches=1 calls=1 tokens=371 3.27s
+        search: What is the warranty on the AX-220 Pro?
+        read: warranty#0, headphones-and-speakers#3, product-care#0
+        answer: The AX-220 Pro comes with an 18-month warranty covering faults in the drivers, the battery, and the charging port.
+  Q3  RIGHT  found=yes  searches=1 calls=1 tokens=382 2.92s
+        search: Is the wired AX-200 covered for a full year?
+        read: warranty#0, headphones-and-speakers#0, product-care#0
+        answer: The AX-200 is covered for 6 months, so it is not covered for a full year.
+  Q4  RIGHT  found=yes  searches=1 calls=1 tokens=284 3.82s
+        search: My payment failed with PAY-4027. What should I do?
+        read: error-codes#2, error-codes#3, payments#2
+        answer: If your payment failed with PAY-4027, wait 30 minutes before trying again, as the first request may still be active and could cause you to pay twice if you attempt a new payment too soon.
+  Q5  RIGHT  found=yes  searches=1 calls=1 tokens=271 2.86s
+        search: Checkout showed PAY-5003. What does that mean?
+        read: error-codes#5, payments#2, error-codes#1
+        answer: The error code PAY-5003 means that cash on delivery is not available at your pin code. You should choose UPI, a card, or net banking to place the order.
+  Q6  RIGHT  found=yes  searches=1 calls=1 tokens=382 4.18s
+        search: The app says my parcel arrived but nothing came. What now?
+        read: shipping-and-delivery#3, returns-and-refunds#0, cancellations#1
+        answer: First, check with your neighbours, building security, and anyone else at home, as couriers often leave packages with them. If it still hasn't turned up, report it to us within 48 hours of the delivered scan.
+  Q7  RIGHT  found=yes  searches=1 calls=1 tokens=360 2.72s
+        search: Can I send back earbuds after I opened them?
+        read: exchanges#2, returns-and-refunds#1, returns-and-refunds#5
+        answer: No, you cannot send back earbuds after you opened them because they are considered a final sale item once the seal is broken.
+  Q8  RIGHT  found=yes  searches=1 calls=1 tokens=347 2.12s
+        search: How many times will the courier try to bring my order?
+        read: returns-and-refunds#4, shipping-and-delivery#0, shipping-and-delivery#4
+        answer: The courier will make three delivery attempts on three separate working days.
+  Q9  RIGHT  found=yes  searches=1 calls=1 tokens=328 3.22s
+        search: The shoes are too small. Can I swap them for a bigger size?
+        read: exchanges#0, warranty#1, exchanges#2
+        answer: Yes, you can exchange the shoes for a bigger size within 15 days of delivery, provided they are unworn, with the tags on and the box intact.
+  Q10 RIGHT  found=yes  searches=1 calls=1 tokens=290 2.21s
+        search: Do I pay for shipping on a 300 rupee order?
+        read: shipping-and-delivery#1, cancellations#2, error-codes#6
+        answer: Yes, you will pay a flat shipping fee of ₹49 for a 300 rupee order since it is below the ₹499 free shipping limit.
+  Q11 RIGHT  found=yes  searches=1 calls=1 tokens=344 2.81s
+        search: I cancelled a prepaid order before it shipped. When do I get my money?
+        read: cancellations#0, cancellations#1, payments#1
+        answer: Since you cancelled a prepaid order before it shipped, the refund is started at once and reaches you within 2 working days.
+  Q12 RIGHT  found=yes  searches=1 calls=1 tokens=339 4.25s
+        search: Can I pay cash for a 7,000 rupee order?
+        read: payments#0, returns-and-refunds#3, error-codes#5
+        answer: No, you cannot pay cash for a ₹7,000 order. Cash on delivery is only available for orders up to ₹5,000, and for higher amounts, you need to pay online via UPI, credit card, debit card, or net banking.
+  Q13 RIGHT  found=yes  searches=1 calls=1 tokens=320 3.5s
+        search: My new bottle leaks. Will you replace it?
+        read: warranty#2, product-care#2, warranty#1
+        answer: Yes, we will replace your leaking water bottle. Report the leak within 7 days of delivery with a short video showing where the water comes out, and we will send a new bottle.
+  Q14 RIGHT  found=yes  searches=1 calls=1 tokens=359 3.72s
+        search: Can I change where my order is going after I placed it?
+        read: shipping-and-delivery#5, cancellations#0, returns-and-refunds#1
+        answer: Yes, you can change the delivery address until the package leaves our warehouse. Open the order, tap Edit address, and save the new one. Once the status says shipped, the address is locked.
+  Q15 RIGHT  found=yes  searches=1 calls=1 tokens=246 2.88s
+        search: What does DEL-2140 mean?
+        read: error-codes#8, error-codes#9, error-codes#1
+        answer: DEL-2140 means the address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt.
+  Q16 RIGHT  found=yes  searches=1 calls=1 tokens=269 3.54s
+        search: I keep getting ACC-1070 when I sign in. How do I fix it?
+        read: error-codes#11, payments#2, error-codes#9
+        answer: The ACC-1070 error means your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again. Resetting your password does not remove the lock.
+  Q17 RIGHT  found=yes  searches=1 calls=1 tokens=289 4.14s
+        search: My return request shows RET-3310. Why?
+        read: error-codes#13, returns-and-refunds#4, error-codes#12
+        answer: The error code RET-3310 means a return request already exists for this item, so a second one cannot be opened. Check the status of the first request and its pickup date in your order.
+  Q18 RIGHT  found=yes  searches=1 calls=1 tokens=274 4.03s
+        search: Checkout failed with PAY-4072. What went wrong?
+        read: error-codes#3, error-codes#1, payments#2
+        answer: The payment went through 3D Secure, but the one-time password you typed was wrong or had expired. Please ask for a fresh password using the Resend button and enter it within five minutes.
+  Q19 RIGHT  found=yes  searches=1 calls=1 tokens=344 2.64s
+        search: How long does the battery last on the AX-250?
+        read: headphones-and-speakers#4, product-care#0, headphones-and-speakers#5
+        answer: The battery on the AX-250 lasts up to 18 hours.
+  Q20 RIGHT  found=yes  searches=1 calls=1 tokens=333 3.54s
+        search: Is the BX-120 waterproof?
+        read: headphones-and-speakers#7, headphones-and-speakers#6, warranty#0
+        answer: Yes, the BX-120 is waterproof. It has an IPX7 rating, which means it can survive being dropped in water for a short time and it floats.
+  Q21 RIGHT  found=yes  searches=1 calls=1 tokens=299 2.07s
+        search: How heavy is the AX-300?
+        read: headphones-and-speakers#5, headphones-and-speakers#2, headphones-and-speakers#4
+        answer: The AX-300 weighs 310 grams.
+  Q22 RIGHT  found=yes  searches=1 calls=1 tokens=297 2.12s
+        search: Does the AX-210 have a mic for calls?
+        read: headphones-and-speakers#1, headphones-and-speakers#7, headphones-and-speakers#2
+        answer: Yes, the AX-210 has an inline microphone for calls.
+
+PART 2  agent  on 22 single-hop questions (lesson 18's set)
+  Q1  RIGHT  found=yes  searches=1 calls=2 tokens=909 7.02s
+        search: cash on delivery refund process
+        read: returns-and-refunds#3, cancellations#0, returns-and-refunds#0
+        answer: For a cash on delivery order, after the return is picked up, you will receive a secure link via SMS. Enter your bank account number and IFSC code through the link, and the refund will be processed via bank transfer, taking 7 to 10 working days to reach you.
+  Q2  RIGHT  found=yes  searches=1 calls=2 tokens=868 5.39s
+        search: warranty on AX-220 Pro
+        read: warranty#0, product-care#0, headphones-and-speakers#3
+        answer: The AX-220 Pro comes with an 18-month warranty, starting from the delivery date. This covers faults in the drivers, battery, and charging port.
+  Q3  RIGHT  found=yes  searches=1 calls=2 tokens=855 4.14s
+        search: wired AX-200 warranty
+        read: warranty#0, headphones-and-speakers#0, warranty#3
+        answer: The wired AX-200 is covered for 6 months from the delivery date.
+  Q4  RIGHT  found=yes  searches=1 calls=2 tokens=784 6.14s
+        search: payment failed with PAY-4027
+        read: error-codes#3, error-codes#2, payments#2
+        answer: The error code PAY-4027 indicates that the UPI request timed out before you approved it in your UPI app. Wait 30 minutes before trying again, so the first request can expire. If you approve the old request and start a new one too, you could pay twice.
+  Q5  RIGHT  found=yes  searches=1 calls=2 tokens=736 4.61s
+        search: PAY-5003
+        read: error-codes#5, error-codes#6, error-codes#3
+        answer: The code PAY-5003 means that cash on delivery is not available at your pin code. You need to choose UPI, a card, or net banking to place the order.
+  Q6  RIGHT  found=yes  searches=1 calls=2 tokens=817 6.17s
+        search: parcel not received
+        read: shipping-and-delivery#3, shipping-and-delivery#2, error-codes#5
+        answer: It seems your parcel was marked as delivered, but it hasn't arrived. First, check with your neighbours, building security, or anyone else at home. If it still hasn't turned up, report it to us within 48 hours of the delivered scan, and we'll investigate with the courier.
+  Q7  RIGHT  found=yes  searches=1 calls=2 tokens=815 5.12s
+        search: return earbuds after opening
+        read: error-codes#12, returns-and-refunds#5, exchanges#2
+        answer: You cannot return earbuds after they have been opened, as they are considered a final sale item for hygiene reasons. If they are faulty, you may need to use the warranty process for a replacement.
+  Q8  RIGHT  found=yes  searches=1 calls=2 tokens=819 5.22s
+        search: courier delivery attempts
+        read: shipping-and-delivery#4, error-codes#5, shipping-and-delivery#3
+        answer: The courier will make three delivery attempts on three separate working days. You will receive an SMS before each attempt. If all attempts fail, the package is returned to the warehouse, and a refund is processed automatically.
+  Q9  RIGHT  found=yes  searches=1 calls=2 tokens=780 6.43s
+        search: swap size
+        read: exchanges#0, exchanges#1, error-codes#6
+        answer: Yes, you can exchange the shoes for a bigger size within 15 days of delivery, provided they are unworn, with the tags on and the box intact. The new size will be delivered in the same visit as the pickup of the old pair. If the new size costs more, you'll need to pay the difference before the exchange is confirmed.
+  Q10 RIGHT  found=yes  searches=1 calls=2 tokens=839 5.3s
+        search: shipping charges for orders below 500 rupees
+        read: shipping-and-delivery#1, cancellations#2, shipping-and-delivery#0
+        answer: No, you don't pay for shipping on a 300 rupee order. However, a flat shipping fee of ₹49 is added to orders below ₹499.
+  Q11 RIGHT  found=yes  searches=1 calls=2 tokens=874 5.75s
+        search: refunds for cancelled prepaid orders
+        read: cancellations#0, returns-and-refunds#1, returns-and-refunds#2
+        answer: Since you cancelled your prepaid order before it shipped, the refund will be processed immediately and should reach you within 2 working days. This is faster than a normal return because nothing needs to be sent back to us.
+  Q12 RIGHT  found=yes  searches=1 calls=2 tokens=834 5.27s
+        search: cash payment for orders
+        read: payments#0, returns-and-refunds#3, error-codes#5
+        answer: Cash on delivery is not available for orders above ₹5,000, including your ₹7,000 order. You will need to pay using UPI, credit card, debit card, or net banking.
+  Q13 RIGHT  found=yes  searches=1 calls=2 tokens=781 5.19s
+        search: leaking bottle
+        read: warranty#2, product-care#2, error-codes#12
+        answer: We will replace your leaking bottle if you report the leak within 7 days of delivery, providing a short video showing where the water comes out. You don't need to return the old bottle. Dents and scratches from use are not covered.
+  Q14 RIGHT  found=yes  searches=1 calls=2 tokens=837 6.95s
+        search: change delivery address after order placed
+        read: shipping-and-delivery#5, cancellations#0, shipping-and-delivery#4
+        answer: You can change the delivery address for your order only until it leaves the warehouse. If the status is "Placed" or "Packed," you can edit the address in your order. Once the status changes to "Shipped," the address is locked, and you would need to place a new order with the correct address.
+  Q15 RIGHT  found=yes  searches=1 calls=2 tokens=724 4.76s
+        search: DEL-2140
+        read: error-codes#8, error-codes#9, error-codes#7
+        answer: DEL-2140 means the address was incomplete, most often because the flat number or a landmark was missing. You should add the missing details from the tracking link before the next attempt.
+  Q16 RIGHT  found=yes  searches=1 calls=2 tokens=748 4.5s
+        search: ACC-1070 error
+        read: error-codes#11, error-codes#10, error-codes#6
+        answer: The ACC-1070 error means your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again.
+  Q17 RIGHT  found=yes  searches=1 calls=2 tokens=785 6.11s
+        search: return request RET-3310
+        read: error-codes#13, returns-and-refunds#4, error-codes#12
+        answer: The return request RET-3310 indicates that a return request already exists for this item. You should check the status of the first request and its pickup date in your order. If the pickup fails twice, you'll need to raise a new return request.
+  Q18 RIGHT  found=yes  searches=1 calls=2 tokens=777 5.05s
+        search: PAY-4072
+        read: error-codes#3, error-codes#0, error-codes#1
+        answer: The error code PAY-4072 means the one-time password you entered was wrong or had expired. Please ask for a fresh password using the Resend button and enter it within five minutes.
+  Q19 RIGHT  found=yes  searches=1 calls=2 tokens=840 3.98s
+        search: battery life AX-250
+        read: headphones-and-speakers#4, headphones-and-speakers#5, product-care#0
+        answer: The battery on the AX-250 lasts up to 18 hours.
+  Q20 RIGHT  found=yes  searches=1 calls=2 tokens=781 4.73s
+        search: BX-120 waterproof
+        read: headphones-and-speakers#7, headphones-and-speakers#6, headphones-and-speakers#8
+        answer: The BX-120 is rated IPX7, which means it can survive being dropped in water for a short time and it floats. However, it is not fully waterproof.
+  Q21 RIGHT  found=yes  searches=1 calls=2 tokens=808 3.66s
+        search: AX-300 weight
+        read: headphones-and-speakers#5, headphones-and-speakers#0, shipping-and-delivery#1
+        answer: The AX-300 weighs 310 grams.
+  Q22 RIGHT  found=yes  searches=1 calls=2 tokens=801 4.29s
+        search: AX-210 mic for calls
+        read: headphones-and-speakers#1, headphones-and-speakers#4, headphones-and-speakers#7
+        answer: The AX-210 has an inline microphone and a mute switch on the cable, making it suitable for calls.
+
+PART 2  agent_check  on 22 single-hop questions (lesson 18's set)
+  Q1  RIGHT  found=yes  searches=1 calls=3 tokens=1679 16.53s
+        search: cash on delivery refund process
+        read: returns-and-refunds#3, cancellations#0, returns-and-refunds#0
+        answer: - Refund process for cash on delivery orders: [returns-and-refunds#3]
+- Refund takes 7 to 10 working days after submitting details: [returns-and-refunds#3]
+- Secure link is sent via SMS: [returns-and-refunds#3]
+- Bank details are not requested over call or chat: [returns-and-refunds#3]
+
+Every fact is covered. Final answer: For a cash on delivery order, after the return is picked up, you will receive a secure link via SMS. Enter your bank account number and IFSC code through the link, and the refund will be processed via bank transfer, taking 7 to 10 working days to reach you.
+  Q2  RIGHT  found=yes  searches=1 calls=3 tokens=1579 12.94s
+        search: warranty on AX-220 Pro
+        read: warranty#0, product-care#0, headphones-and-speakers#3
+        answer: - The AX-220 Pro has an 18-month warranty (stated in warranty#0).
+- The warranty covers faults in the drivers, battery, and charging port (stated in warranty#0).
+
+All facts are covered. The AX-220 Pro comes with an 18-month warranty, starting from the delivery date, which covers faults in the drivers, battery, and charging port.
+  Q3  RIGHT  found=yes  searches=1 calls=3 tokens=1535 10.32s
+        search: wired AX-200 warranty
+        read: warranty#0, headphones-and-speakers#0, warranty#3
+        answer: - The AX-200 is covered for 6 months from the delivery date. (Section id: warranty#0)
+- The AX-200 is a wired model with no battery to charge. (Section id: headphones-and-speakers#0)
+
+Every fact is covered. The wired AX-200 is covered for 6 months from the delivery date.
+  Q4  RIGHT  found=yes  searches=1 calls=3 tokens=1434 17.64s
+        search: payment failed with PAY-4027
+        read: error-codes#3, error-codes#2, payments#2
+        answer: - The error code PAY-4027 indicates that the UPI request timed out before approval. (Section id: error-codes#2)
+- You should wait 30 minutes before trying again, so the first request can expire. (Section id: error-codes#2)
+- Approving the old request and starting a new one could result in paying twice. (Section id: error-codes#2)
+
+Every fact is covered in the search results. The final answer is: The error code PAY-4027 indicates that the UPI request timed out before approval. You should wait 30 minutes before trying again, so the first request can expire. Approving the old request and starting a new one could result in paying twice.
+  Q5  RIGHT  found=yes  searches=1 calls=3 tokens=1318 13.8s
+        search: PAY-5003
+        read: error-codes#5, error-codes#6, error-codes#3
+        answer: - "Cash on delivery is not available at your pin code." (Section ID: error-codes#5)
+- "The courier that serves your area doesn't collect cash." (Section ID: error-codes#5)
+- "Choose UPI, a card or net banking to place the order." (Section ID: error-codes#5)
+
+Every fact is covered in the search results. The code PAY-5003 means that cash on delivery is not available at your pin code because the courier that serves your area doesn't collect cash. You need to choose UPI, a card, or net banking to place the order.
+  Q6  RIGHT  found=yes  searches=1 calls=3 tokens=1503 16.89s
+        search: parcel not received
+        read: shipping-and-delivery#3, shipping-and-delivery#2, error-codes#5
+        answer: - "Check with your neighbours, building security, and anyone else at home" (from shipping-and-delivery#3)
+- "Report it to us within 48 hours of the delivered scan" (from shipping-and-delivery#3)
+- "We open an investigation with the courier, which takes up to 3 working days, and then we either find the package or send you a replacement" (from shipping-and-delivery#3)
+
+All facts are covered in the search results. Final answer: If your parcel was marked as delivered but hasn't arrived, first check with your neighbours, building security, or anyone else at home. If it still hasn't turned up, report it to us within 48 hours of the delivered scan, and we'll investigate with the courier.
+  Q7  RIGHT  found=yes  searches=1 calls=3 tokens=1480 14.1s
+        search: return earbuds after opening
+        read: error-codes#12, returns-and-refunds#5, exchanges#2
+        answer: 1. Earbuds cannot be returned once the seal is broken - this is stated in [returns-and-refunds#5].  
+2. Faulty earbuds may need to use the warranty process for a replacement - this is implied in [exchanges#2].  
+3. The return window for this item has closed - this is stated in [error-codes#12].  
+
+Every fact is covered. Final answer: You cannot return earbuds after they have been opened, as they are considered a final sale item for hygiene reasons. If they are faulty, you may need to use the warranty process for a replacement.
+  Q8  RIGHT  found=yes  searches=1 calls=3 tokens=1489 14.01s
+        search: courier delivery attempts
+        read: shipping-and-delivery#4, error-codes#5, shipping-and-delivery#3
+        answer: - The courier makes three delivery attempts on three separate working days. (Section ID: shipping-and-delivery#4)
+- You get an SMS before each delivery attempt. (Section ID: shipping-and-delivery#4)
+- If all three attempts fail, the package is returned to the warehouse, and a refund is processed automatically. (Section ID: shipping-and-delivery#4)
+
+Every fact is covered in the search results. The courier will make three delivery attempts on three separate working days. You will receive an SMS before each attempt. If all attempts fail, the package is returned to the warehouse, and a refund is processed automatically.
+  Q9  RIGHT  found=yes  searches=1 calls=3 tokens=1438 17.75s
+        search: swap size
+        read: exchanges#0, exchanges#1, error-codes#6
+        answer: - You can exchange the shoes for another size within 15 days of delivery: **exchanges#0**
+- The shoes must be unworn, with the tags on and the box intact: **exchanges#0**
+- The new size will be delivered in the same visit as the pickup of the old pair: **exchanges#0**
+- If the new size costs more, you'll need to pay the difference before the exchange is confirmed: **exchanges#1**
+
+Every fact is covered. Final answer: Yes, you can exchange the shoes for a bigger size within 15 days of delivery, provided they are unworn, with the tags on and the box intact. The new size will be delivered in the same visit as the pickup of the old pair. If the new size costs more, you'll need to pay the difference before the exchange is confirmed.
+  Q10 RIGHT  found=yes  searches=1 calls=3 tokens=1522 14.94s
+        search: shipping charges for orders below 500 rupees
+        read: shipping-and-delivery#1, cancellations#2, shipping-and-delivery#0
+        answer: - "Shipping is free on orders above ₹499. For anything below that, we add a flat shipping fee of ₹49 at checkout..." (from section [shipping-and-delivery#1])
+- "The fee is shown before you pay." (from section [shipping-and-delivery#1])
+- "If you return the whole order, the shipping fee is refunded along with the item price." (from section [shipping-and-delivery#1])
+
+Every fact is covered. Final answer: No, you don't pay for shipping on a 300 rupee order. However, a flat shipping fee of ₹49 is added to orders below ₹499.
+  Q11 RIGHT  found=yes  searches=1 calls=3 tokens=1596 13.76s
+        search: refunds for cancelled prepaid orders
+        read: cancellations#0, returns-and-refunds#1, returns-and-refunds#2
+        answer: - Refund is started at once after cancelling a prepaid order before it ships: **cancellations#0**
+- Refund reaches the customer within 2 working days: **cancellations#0**
+- For orders paid online, the money goes back to the original payment method in 5 to 7 working days: **returns-and-refunds#2**
+
+All facts are covered. Final answer: Since you cancelled your prepaid order before it shipped, the refund will be processed immediately and should reach you within 2 working days.
+  Q12 RIGHT  found=yes  searches=1 calls=3 tokens=1518 14.55s
+        search: cash payment for orders
+        read: payments#0, returns-and-refunds#3, error-codes#5
+        answer: 1. Cash on delivery is available on orders up to ₹5,000 at most pin codes. (Section: payments#0)
+2. Above ₹5,000, the cash option is hidden at checkout, and you will need to pay online. (Section: payments#0)
+3. Cash on delivery is not available at your pin code. (Section: error-codes#5)
+
+Final Answer: Cash on delivery is not available for orders above ₹5,000, including your ₹7,000 order. You will need to pay using UPI, credit card, debit card, or net banking.
+  Q13 RIGHT  found=yes  searches=1 calls=3 tokens=1422 15.19s
+        search: leaking bottle
+        read: warranty#2, product-care#2, error-codes#12
+        answer: - We replace a leaking bottle: stated in [warranty#2]
+- Report the leak within 7 days of delivery: stated in [warranty#2]
+- Provide a short video showing where the water comes out: stated in [warranty#2]
+- You don't need to return the old bottle: stated in [warranty#2]
+- Dents and scratches from use are not covered: stated in [warranty#2]
+
+Every fact is covered. Final answer: We will replace your leaking bottle if you report the leak within 7 days of delivery, providing a short video showing where the water comes out. You don't need to return the old bottle. Dents and scratches from use are not covered.
+  Q14 RIGHT  found=yes  searches=1 calls=3 tokens=1548 18.67s
+        search: change delivery address after order placed
+        read: shipping-and-delivery#5, cancellations#0, shipping-and-delivery#4
+        answer: - You can change the delivery address only until the package leaves the warehouse. (Section ID: shipping-and-delivery#5)
+- If the status is "Placed" or "Packed," you can edit the address in your order. (Section ID: shipping-and-delivery#5)
+- Once the status changes to "Shipped," the address is locked. (Section ID: shipping-and-delivery#5)
+- If the address is locked, you would need to place a new order with the correct address. (Section ID: shipping-and-delivery#5)
+
+Final Answer: You can change the delivery address for your order only until it leaves the warehouse. If the status is "Placed" or "Packed," you can edit the address in your order. Once the status changes to "Shipped," the address is locked, and you would need to place a new order with the correct address.
+  Q15 RIGHT  found=yes  searches=1 calls=3 tokens=1298 12.3s
+        search: DEL-2140
+        read: error-codes#8, error-codes#9, error-codes#7
+        answer: - The DEL-2140 error code indicates an incomplete address, typically due to a missing flat number or landmark. (Section ID: error-codes#8)
+- The solution is to add the missing details from the tracking link before the next attempt. (Section ID: error-codes#8)
+
+Every fact is covered in the search results. 
+
+Final answer: DEL-2140 means the address was incomplete, most often because the flat number or a landmark was missing. You should add the missing details from the tracking link before the next attempt.
+  Q16 RIGHT  found=yes  searches=1 calls=3 tokens=1333 11.22s
+        search: ACC-1070 error
+        read: error-codes#11, error-codes#10, error-codes#6
+        answer: - Your account is locked for one hour after five failed sign-in attempts in a row. (Section ID: error-codes#11)
+- Resetting the password doesn't remove the lock. (Section ID: error-codes#11)
+
+Every fact is covered. The ACC-1070 error means your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again.
+  Q17 RIGHT  found=yes  searches=1 calls=3 tokens=1431 15.8s
+        search: return request RET-3310
+        read: error-codes#13, returns-and-refunds#4, error-codes#12
+        answer: - The return request RET-3310 indicates that a return request already exists for this item. (Section: error-codes#13)
+- You should check the status of the first request and its pickup date in your order. (Section: error-codes#13)
+- If the pickup fails twice because nobody was home, the return request is closed and you will need to raise a new one. (Section: returns-and-refunds#4)
+
+Every fact is covered. The return request RET-3310 indicates that a return request already exists for this item. You should check the status of the first request and its pickup date in your order. If the pickup fails twice, you'll need to raise a new return request.
+  Q18 RIGHT  found=yes  searches=1 calls=3 tokens=1401 12.97s
+        search: PAY-4072
+        read: error-codes#3, error-codes#0, error-codes#1
+        answer: - The error code PAY-4072 indicates the one-time password was wrong or had expired. (Section id: error-codes#3)
+- A fresh password can be requested using the Resend button. (Section id: error-codes#3)
+- The new password must be entered within five minutes. (Section id: error-codes#3)
+
+Every fact is covered. The error code PAY-4072 means the one-time password was wrong or had expired. Please request a fresh password using the Resend button and enter it within five minutes.
+  Q19 RIGHT  found=yes  searches=1 calls=3 tokens=1504 8.81s
+        search: battery life AX-250
+        read: headphones-and-speakers#4, headphones-and-speakers#5, product-care#0
+        answer: - The battery on the AX-250 lasts up to 18 hours. (Section: headphones-and-speakers#4)
+
+Every fact is covered. The battery on the AX-250 lasts up to 18 hours.
+  Q20 RIGHT  found=yes  searches=1 calls=3 tokens=1411 13.82s
+        search: BX-120 waterproof
+        read: headphones-and-speakers#7, headphones-and-speakers#6, headphones-and-speakers#8
+        answer: The answer needs the following facts:
+
+1. The BX-120 is rated IPX7. (from section headphones-and-speakers#7)
+2. It survives being dropped in water for a short time. (from section headphones-and-speakers#7)
+3. It floats. (from section headphones-and-speakers#7)
+4. It is not fully waterproof. (from section headphones-and-speakers#7)
+
+All facts are covered in the search results. The final answer is: The BX-120 is rated IPX7, which means it can survive being dropped in water for a short time and it floats, but it is not fully waterproof.
+  Q21 RIGHT  found=yes  searches=1 calls=3 tokens=1440 8.1s
+        search: AX-300 weight
+        read: headphones-and-speakers#5, headphones-and-speakers#0, shipping-and-delivery#1
+        answer: The answer needs the following facts:
+- The weight of the AX-300: stated in [headphones-and-speakers#5].
+
+Every fact is covered. The AX-300 weighs 310 grams.
+  Q22 RIGHT  found=yes  searches=1 calls=3 tokens=1434 12.81s
+        search: AX-210 mic for calls
+        read: headphones-and-speakers#1, headphones-and-speakers#4, headphones-and-speakers#7
+        answer: The answer needs the following facts:
+- The AX-210 has a mic for calls: stated in section #1.
+- The AX-210 has an inline microphone: stated in section #1.
+- The AX-210 has a mute switch on the cable: stated in section #1.
+- The AX-210 is the wired model for calls: stated in section #1.
+
+Every fact is covered in the search results. The final answer is: The AX-210 has an inline microphone and a mute switch on the cable, making it suitable for calls.
+
+summary (searches, model calls, tokens and seconds are averages per question)
+  multi-hop  one_search              right  9/14   found 10/14   searches 1.0   model calls 1.0   tokens   347   seconds 5.0
+  multi-hop  fetch_more              right 12/14   found 13/14   searches 1.0   model calls 1.0   tokens   580   seconds 5.1
+  multi-hop  rewrite                 right 10/14   found  8/14   searches 1.0   model calls 2.0   tokens   414   seconds 5.0
+  multi-hop  plan                    right 12/14   found 10/14   searches 2.0   model calls 2.0   tokens   562   seconds 5.1
+  multi-hop  agent                   right  6/14   found  3/14   searches 1.0   model calls 2.0   tokens   844   seconds 6.2
+  multi-hop  agent_check             right  7/14   found  4/14   searches 1.1   model calls 3.1   tokens  1605   seconds 15.6
+  single-hop one_search              right 22/22   found 22/22   searches 1.0   model calls 1.0   tokens   324   seconds 3.3
+  single-hop agent                   right 22/22   found 22/22   searches 1.0   model calls 2.0   tokens   810   seconds 5.3
+  single-hop agent_check             right 22/22   found 22/22   searches 1.0   model calls 3.0   tokens  1469   seconds 14.0

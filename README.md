@@ -30,6 +30,12 @@ The `*.run.txt` files are the real runs you see in the videos, kept so you can c
 | 16 | Tool Error Handling and Retries for AI Agents | [code/lesson-16-error-handling-retries-fallbacks](code/lesson-16-error-handling-retries-fallbacks) |
 | 17 | MCP Explained: Model Context Protocol for Agents | [code/lesson-17-model-context-protocol](code/lesson-17-model-context-protocol) |
 | 18 | RAG Pipeline Design: Chunking to Reranking | [code/lesson-18-rag-pipeline-design](code/lesson-18-rag-pipeline-design) |
+| 19 | Agentic RAG Explained: Query Planning and Multi Hop | [code/lesson-19-agentic-rag](code/lesson-19-agentic-rag) |
+| 20 | Knowledge Graph RAG Explained | [code/lesson-20-knowledge-graph-rag](code/lesson-20-knowledge-graph-rag) |
+| 21 | Grounding, Citations and Freshness in RAG | [code/lesson-21-grounding-citations-freshness](code/lesson-21-grounding-citations-freshness) |
+| 22 | Orchestrator Worker Pattern Explained | [code/lesson-22-orchestrator-worker](code/lesson-22-orchestrator-worker) |
+| 23 | Hierarchical vs Peer to Peer Agent Topologies | [code/lesson-23-hierarchical-vs-peer-to-peer](code/lesson-23-hierarchical-vs-peer-to-peer) |
+| 24 | Shared State vs Message Passing Between Agents | [code/lesson-24-shared-state-vs-message-passing](code/lesson-24-shared-state-vs-message-passing) |
 <!-- lessons:end -->
 
 ## Stuck?

@@ -1,0 +1,390 @@
+{
+ "edges": [
+  [
+   "AX-210",
+   "USES",
+   "DR-40"
+  ],
+  [
+   "AX-210",
+   "USES",
+   "MC-7"
+  ],
+  [
+   "AX-210",
+   "USES",
+   "UC-2"
+  ],
+  [
+   "AX-220",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "AX-220",
+   "USES",
+   "CB-35"
+  ],
+  [
+   "AX-220",
+   "USES",
+   "DR-40"
+  ],
+  [
+   "AX-220",
+   "USES",
+   "LC-500"
+  ],
+  [
+   "AX-220",
+   "USES",
+   "UC-2"
+  ],
+  [
+   "AX-220 Pro",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "AX-220 Pro",
+   "USES",
+   "DR-40"
+  ],
+  [
+   "AX-220 Pro",
+   "USES",
+   "LC-500"
+  ],
+  [
+   "AX-220 Pro",
+   "USES",
+   "NC-9"
+  ],
+  [
+   "AX-220 Pro",
+   "USES",
+   "UC-2"
+  ],
+  [
+   "AX-250",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "AX-250",
+   "USES",
+   "DR-12"
+  ],
+  [
+   "AX-250",
+   "USES",
+   "LC-120"
+  ],
+  [
+   "AX-300",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "AX-300",
+   "USES",
+   "DR-50"
+  ],
+  [
+   "AX-300",
+   "USES",
+   "LC-900"
+  ],
+  [
+   "AX-300",
+   "USES",
+   "UC-2"
+  ],
+  [
+   "BT-53",
+   "IS_A",
+   "Bluetooth module"
+  ],
+  [
+   "BX-100",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "BX-100",
+   "USES",
+   "LC-500"
+  ],
+  [
+   "BX-100",
+   "USES",
+   "SP-5"
+  ],
+  [
+   "BX-120",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "BX-120",
+   "USES",
+   "LC-900"
+  ],
+  [
+   "BX-120",
+   "USES",
+   "SP-12"
+  ],
+  [
+   "BX-150",
+   "USES",
+   "BT-53"
+  ],
+  [
+   "BX-150",
+   "USES",
+   "LC-900"
+  ],
+  [
+   "BX-150",
+   "USES",
+   "SP-30"
+  ],
+  [
+   "BX-150",
+   "USES",
+   "UC-2"
+  ],
+  [
+   "BlueLink",
+   "MAKES",
+   "BT-53"
+  ],
+  [
+   "CB-35",
+   "IS_A",
+   "cable"
+  ],
+  [
+   "DR-12",
+   "IS_A",
+   "driver"
+  ],
+  [
+   "DR-12",
+   "IS_A",
+   "headphone driver"
+  ],
+  [
+   "DR-40",
+   "IS_A",
+   "driver"
+  ],
+  [
+   "DR-40",
+   "IS_A",
+   "headphone driver"
+  ],
+  [
+   "DR-50",
+   "IS_A",
+   "driver"
+  ],
+  [
+   "DR-50",
+   "IS_A",
+   "headphone driver"
+  ],
+  [
+   "Kestrel Audio",
+   "MAKES",
+   "MC-7"
+  ],
+  [
+   "Kestrel Audio",
+   "MAKES",
+   "NC-9"
+  ],
+  [
+   "Kestrel Audio",
+   "MAKES",
+   "SP-12"
+  ],
+  [
+   "Kestrel Audio",
+   "MAKES",
+   "SP-30"
+  ],
+  [
+   "Kestrel Audio",
+   "MAKES",
+   "SP-5"
+  ],
+  [
+   "LC-120",
+   "IS_A",
+   "battery cell"
+  ],
+  [
+   "LC-500",
+   "IS_A",
+   "battery cell"
+  ],
+  [
+   "LC-900",
+   "IS_A",
+   "battery cell"
+  ],
+  [
+   "MC-7",
+   "IS_A",
+   "inline microphone"
+  ],
+  [
+   "MC-7",
+   "IS_A",
+   "microphone"
+  ],
+  [
+   "NC-9",
+   "IS_A",
+   "noise cancelling chip"
+  ],
+  [
+   "Northwind Power",
+   "MAKES",
+   "LC-900"
+  ],
+  [
+   "Portline",
+   "MAKES",
+   "CB-35"
+  ],
+  [
+   "Portline",
+   "MAKES",
+   "UC-2"
+  ],
+  [
+   "SP-12",
+   "IS_A",
+   "speaker driver"
+  ],
+  [
+   "SP-30",
+   "IS_A",
+   "speaker driver"
+  ],
+  [
+   "SP-5",
+   "IS_A",
+   "speaker driver"
+  ],
+  [
+   "Sonic Parts",
+   "MAKES",
+   "DR-12"
+  ],
+  [
+   "Sonic Parts",
+   "MAKES",
+   "DR-40"
+  ],
+  [
+   "Sonic Parts",
+   "MAKES",
+   "DR-50"
+  ],
+  [
+   "UC-2",
+   "IS_A",
+   "USB-C module"
+  ],
+  [
+   "Volta Cells",
+   "MAKES",
+   "LC-120"
+  ],
+  [
+   "Volta Cells",
+   "MAKES",
+   "LC-500"
+  ]
+ ],
+ "sections": 15,
+ "prompt_tokens": 8216,
+ "repaired": [
+  {
+   "section": "products-and-parts#0",
+   "problems": [
+    "part CB-35 has no IS_A edge",
+    "part DR-40 has no IS_A edge"
+   ],
+   "still_missing": [
+    "there are no USES edges starting at AX-200"
+   ]
+  },
+  {
+   "section": "products-and-parts#1",
+   "problems": [
+    "part DR-40 has no IS_A edge",
+    "part MC-7 has no IS_A edge",
+    "part UC-2 has no IS_A edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#2",
+   "problems": [
+    "part DR-40 has no IS_A edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#3",
+   "problems": [
+    "there are no USES edges starting at AX-220 Pro",
+    "part DR-40 has no IS_A edge",
+    "part NC-9 is in the text but in no edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#4",
+   "problems": [
+    "part DR-12 has no IS_A edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#5",
+   "problems": [
+    "part DR-50 has no IS_A edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#6",
+   "problems": [
+    "part UC-2 is in the text but in no edge"
+   ],
+   "still_missing": [
+    "part UC-2 is in the text but in no edge"
+   ]
+  },
+  {
+   "section": "products-and-parts#7",
+   "problems": [
+    "part SP-12 has no IS_A edge"
+   ],
+   "still_missing": []
+  },
+  {
+   "section": "products-and-parts#8",
+   "problems": [
+    "part SP-30 has no IS_A edge"
+   ],
+   "still_missing": []
+  }
+ ]
+}

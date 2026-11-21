@@ -1,0 +1,9 @@
+  multi-hop  one_search              right  9/14   found 10/14   right AND found  9/14   searches 1.0   tokens   347   seconds 5.0
+  multi-hop  fetch_more              right 12/14   found 13/14   right AND found 12/14   searches 1.0   tokens   580   seconds 5.1
+  multi-hop  rewrite                 right 10/14   found  8/14   right AND found  8/14   searches 1.0   tokens   414   seconds 5.0
+  multi-hop  plan                    right 12/14   found 10/14   right AND found 10/14   searches 2.0   tokens   562   seconds 5.1
+  multi-hop  agent                   right  6/14   found  3/14   right AND found  3/14   searches 1.0   tokens   844   seconds 6.2
+  multi-hop  agent_check             right  7/14   found  4/14   right AND found  4/14   searches 1.1   tokens  1605   seconds 15.6
+  single-hop one_search              right 22/22   found 22/22   right AND found 22/22   searches 1.0   tokens   324   seconds 3.3
+  single-hop agent                   right 22/22   found 22/22   right AND found 22/22   searches 1.0   tokens   810   seconds 5.3
+  single-hop agent_check             right 22/22   found 22/22   right AND found 22/22   searches 1.0   tokens  1469   seconds 14.0

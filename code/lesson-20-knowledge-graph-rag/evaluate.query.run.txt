@@ -1,0 +1,119 @@
+graph: as extracted (graph.json)
+indexed 74 sections; graph.json: 44 edges from 15 sections, 43 of 45 true edges, 1 wrong, 2 missed
+graph check: product AX-200 has a section but no USES edges
+
+PART 1  graph_query  on 12 relationship questions
+  Q1  RIGHT  expected=['AX-220', 'AX-220 Pro', 'BX-100'] named=['AX-220', 'AX-220 Pro', 'BX-100']  calls=2 tokens=1288 7.26s
+        products_using_part(LC-500) -> ["AX-220", "AX-220 Pro", "BX-100"]
+        answer: The products that use the LC-500 battery cell are the AX-220, AX-220 Pro, and BX-100.
+  Q2  RIGHT  expected=['AX-220', 'AX-220 Pro', 'AX-250', 'BX-100'] named=['AX-220', 'AX-220 Pro', 'AX-250', 'BX-100']  calls=2 tokens=1307 4.11s
+        products_affected_by_supplier(Volta Cells) -> ["AX-220", "AX-220 Pro", "AX-250", "BX-100"]
+        answer: If Volta Cells stopped shipping tomorrow, we could no longer build the AX-220, AX-220 Pro, AX-250, and BX-100 products.
+  Q3  RIGHT  expected=7 named=[]  calls=2 tokens=1319 5.34s
+        products_using_part(BT-53) -> ["AX-220", "AX-220 Pro", "AX-250", "AX-300", "BX-100", "BX-120", "BX-150"]
+        answer: The number of products that use the BT-53 Bluetooth module is 7. They are: AX-220, AX-220 Pro, AX-250, AX-300, BX-100, BX-120, and BX-150.
+  Q4  RIGHT  expected=['Northwind Power'] named=['Northwind Power']  calls=2 tokens=1282 3.36s
+        supplier_of_part_kind_in_product(battery, BX-120) -> ["Northwind Power"]
+        answer: The supplier that makes the battery cell inside the BX-120 is Northwind Power.
+  Q5  WRONG  expected=['BX-120', 'BX-150'] named=[]  calls=2 tokens=1271 2.33s
+        products_using_part(battery) -> []
+        answer: No products use the same battery cell as the AX-300.
+  Q6  WRONG  expected=['AX-200', 'AX-210'] named=['AX-210']  calls=2 tokens=1266 2.38s
+        products_without_part_kind(battery) -> ["AX-210"]
+        answer: The product that has no battery at all is the AX-210.
+  Q7  RIGHT  expected=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells'] named=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells']  calls=2 tokens=1294 3.5s
+        suppliers_of_product(AX-220 Pro) -> ["BlueLink", "Kestrel Audio", "Portline", "Sonic Parts", "Volta Cells"]
+        answer: The AX-220 Pro depends on the suppliers BlueLink, Kestrel Audio, Portline, Sonic Parts, and Volta Cells.
+  Q8  RIGHT  expected=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150'] named=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150']  calls=2 tokens=1307 4.34s
+        products_affected_by_supplier(Kestrel Audio) -> ["AX-210", "AX-220 Pro", "BX-100", "BX-120", "BX-150"]
+        answer: The products that contain at least one part made by Kestrel Audio are AX-210, AX-220 Pro, BX-100, BX-120, and BX-150.
+  Q9  WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1297 4.01s
+        products_affected_by_supplier(Portline) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use a part made by Portline are AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+  Q10 RIGHT  expected=['AX-220 Pro'] named=['AX-220 Pro']  calls=2 tokens=1291 3.35s
+        products_using_all_parts(NC-9, LC-500) -> ["AX-220 Pro"]
+        answer: The product that uses both the NC-9 chip and the LC-500 cell is the AX-220 Pro.
+  Q11 WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro'] named=['AX-210', 'AX-220', 'AX-220 Pro']  calls=2 tokens=1301 3.26s
+        products_using_part(DR-40) -> ["AX-210", "AX-220", "AX-220 Pro"]
+        answer: The DR-40 drivers are used in the products AX-210, AX-220, and AX-220 Pro.
+  Q12 RIGHT  expected=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1298 4.01s
+        products_using_part(UC-2) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use the UC-2 USB-C module are AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+
+PART 1  hybrid_query  on 12 relationship questions
+  Q1  RIGHT  expected=['AX-220', 'AX-220 Pro', 'BX-100'] named=['AX-220', 'AX-220 Pro', 'BX-100']  calls=2 tokens=1448 6.35s
+        products_using_part(LC-500) -> ["AX-220", "AX-220 Pro", "BX-100"]
+        answer: The products that use the LC-500 battery cell are the AX-220, AX-220 Pro, and BX-100.
+  Q2  RIGHT  expected=['AX-220', 'AX-220 Pro', 'AX-250', 'BX-100'] named=['AX-220', 'AX-220 Pro', 'AX-250', 'BX-100']  calls=2 tokens=1467 3.97s
+        products_affected_by_supplier(Volta Cells) -> ["AX-220", "AX-220 Pro", "AX-250", "BX-100"]
+        answer: If Volta Cells stopped shipping tomorrow, we could no longer build the AX-220, AX-220 Pro, AX-250, and BX-100 products.
+  Q3  RIGHT  expected=7 named=[]  calls=2 tokens=1479 5.11s
+        products_using_part(BT-53) -> ["AX-220", "AX-220 Pro", "AX-250", "AX-300", "BX-100", "BX-120", "BX-150"]
+        answer: The number of products that use the BT-53 Bluetooth module is 7. They are: AX-220, AX-220 Pro, AX-250, AX-300, BX-100, BX-120, and BX-150.
+  Q4  RIGHT  expected=['Northwind Power'] named=['Northwind Power']  calls=2 tokens=1442 3.16s
+        supplier_of_part_kind_in_product(battery, BX-120) -> ["Northwind Power"]
+        answer: The supplier that makes the battery cell inside the BX-120 is Northwind Power.
+  Q5  WRONG  expected=['BX-120', 'BX-150'] named=[]  calls=2 tokens=1432 2.33s
+        products_using_part(battery cell) -> []
+        answer: No products use the same battery cell as the AX-300.
+  Q6  WRONG  expected=['AX-200', 'AX-210'] named=[]  calls=2 tokens=1426 2.22s
+        products_without_part_kind(battery) -> ["AX-210"]
+        answer: The product AX-210 has no battery at all.
+  Q7  RIGHT  expected=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells'] named=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells']  calls=2 tokens=1454 3.51s
+        suppliers_of_product(AX-220 Pro) -> ["BlueLink", "Kestrel Audio", "Portline", "Sonic Parts", "Volta Cells"]
+        answer: The AX-220 Pro depends on the suppliers BlueLink, Kestrel Audio, Portline, Sonic Parts, and Volta Cells.
+  Q8  RIGHT  expected=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150'] named=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150']  calls=2 tokens=1467 4.34s
+        products_affected_by_supplier(Kestrel Audio) -> ["AX-210", "AX-220 Pro", "BX-100", "BX-120", "BX-150"]
+        answer: The products that contain at least one part made by Kestrel Audio are AX-210, AX-220 Pro, BX-100, BX-120, and BX-150.
+  Q9  WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1457 4.05s
+        products_affected_by_supplier(Portline) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use a part made by Portline are AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+  Q10 RIGHT  expected=['AX-220 Pro'] named=['AX-220 Pro']  calls=2 tokens=1451 3.37s
+        products_using_all_parts(NC-9, LC-500) -> ["AX-220 Pro"]
+        answer: The product that uses both the NC-9 chip and the LC-500 cell is the AX-220 Pro.
+  Q11 WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro'] named=['AX-210', 'AX-220', 'AX-220 Pro']  calls=2 tokens=1461 3.27s
+        products_using_part(DR-40) -> ["AX-210", "AX-220", "AX-220 Pro"]
+        answer: The DR-40 drivers are used in the products AX-210, AX-220, and AX-220 Pro.
+  Q12 RIGHT  expected=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1458 4.03s
+        products_using_part(UC-2) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use the UC-2 USB-C module are AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+
+PART 2  graph_query  on 6 text questions
+  Q1  WRONG  calls=1 tokens=612 0.44s
+        answer: I don't know.
+  Q2  WRONG  calls=1 tokens=613 0.43s
+        answer: I don't know.
+  Q3  WRONG  calls=1 tokens=616 0.43s
+        answer: I don't know.
+  Q4  WRONG  calls=1 tokens=619 1.65s
+        answer: None of the provided functions can answer whether cash payment is accepted for a 7,000 rupee order. I don't know.
+  Q5  WRONG  calls=1 tokens=623 1.13s
+        answer: I don't know. Please contact our support team for assistance with error codes.
+  Q6  WRONG  calls=1 tokens=613 0.43s
+        answer: I don't know.
+
+PART 2  hybrid_query  on 6 text questions
+  Q1  WRONG  calls=1 tokens=692 0.44s
+        answer: I don't know.
+  Q2  RIGHT  calls=2 tokens=1568 4.27s
+        search_text(DEL-2140) -> [error-codes#8] Error codes > DEL-2140
+The address was incomplete, most often because the flat number or a landmark was 
+        answer: DEL-2140 means the address was incomplete, usually due to a missing flat number or landmark. You should add the missing details from the tracking link before the next attempt.
+  Q3  RIGHT  calls=2 tokens=1691 4.48s
+        search_text(warranty AX-220 Pro) -> [warranty#0] Warranty > Headphones
+Our headphones come in three models, and each one has its own warranty period. The AX
+        answer: The AX-220 Pro comes with an 18-month warranty covering faults in the drivers, battery, and charging port.
+  Q4  WRONG  calls=1 tokens=699 0.43s
+        answer: I don't know.
+  Q5  RIGHT  calls=2 tokens=1592 4.41s
+        search_text(ACC-1070 error) -> [error-codes#11] Error codes > ACC-1070
+Your account is locked for one hour after five failed sign-in attempts in a row.
+        answer: The ACC-1070 error means your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again.
+  Q6  WRONG  calls=1 tokens=693 1.25s
+        answer: The tools provided do not include a function to retrieve the weight of a product. I don't know.
+
+summary (model calls, tokens and seconds are averages per question)
+  relationship graph_query   right  8/12   all named  8/12   model calls 2.0   tokens  1293   seconds 3.9
+  relationship hybrid_query  right  8/12   all named  8/12   model calls 2.0   tokens  1454   seconds 3.8
+  text graph_query           right  0/6   model calls 1.0   tokens   616   seconds 0.8
+  text hybrid_query          right  3/6   model calls 1.5   tokens  1156   seconds 2.5

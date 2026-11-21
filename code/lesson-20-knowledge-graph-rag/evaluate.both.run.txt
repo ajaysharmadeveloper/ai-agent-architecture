@@ -1,0 +1,112 @@
+graph: as extracted (graph.json)
+indexed 74 sections; graph.json: 44 edges from 15 sections, 43 of 45 true edges, 1 wrong, 2 missed
+graph check: product AX-200 has a section but no USES edges
+
+PART 1  both  on 12 relationship questions
+  Q1  RIGHT  expected=['AX-220', 'AX-220 Pro', 'BX-100'] named=['AX-220', 'AX-220 Pro', 'BX-100']  calls=2 tokens=1798 8.34s
+        read products-and-parts#6
+        read products-and-parts#8
+        read products-and-parts#5
+        products_using_part(LC-500) -> ["AX-220", "AX-220 Pro", "BX-100"]
+        answer: The products that use the LC-500 battery cell are the AX-220, AX-220 Pro, and BX-100.
+  Q2  WRONG  expected=['AX-220', 'AX-220 Pro', 'AX-250', 'BX-100'] named=['AX-250']  calls=2 tokens=1881 6.13s
+        read suppliers#0
+        read cancellations#2
+        read returns-and-refunds#1
+        products_using_part(LC-500) -> ["AX-220", "AX-220 Pro", "BX-100"]
+        products_using_part(LC-120) -> ["AX-250"]
+        answer: If Volta Cells stopped shipping tomorrow, we could no longer build the AX-250, as it depends on the LC-120 battery cell.
+  Q3  RIGHT  expected=7 named=[]  calls=2 tokens=1741 5.55s
+        read suppliers#3
+        read products-and-parts#8
+        read products-and-parts#7
+        products_using_part(BT-53) -> ["AX-220", "AX-220 Pro", "AX-250", "AX-300", "BX-100", "BX-120", "BX-150"]
+        answer: The BT-53 Bluetooth module is used in 7 products: AX-220, AX-220 Pro, AX-250, AX-300, BX-100, BX-120, and BX-150.
+  Q4  RIGHT  expected=['Northwind Power'] named=['Northwind Power']  calls=2 tokens=1724 4.01s
+        read products-and-parts#7
+        read suppliers#1
+        read products-and-parts#8
+        supplier_of_part_kind_in_product(battery, BX-120) -> ["Northwind Power"]
+        answer: The supplier that makes the battery cell inside the BX-120 is Northwind Power.
+  Q5  RIGHT  expected=['BX-120', 'BX-150'] named=['BX-120', 'BX-150']  calls=2 tokens=1835 4.61s
+        read products-and-parts#5
+        read headphones-and-speakers#5
+        read products-and-parts#2
+        products_using_part(LC-900) -> ["AX-300", "BX-120", "BX-150"]
+        answer: The products that use the same battery cell (LC-900) as the AX-300 are the BX-120 and BX-150.
+  Q6  RIGHT  expected=['AX-200', 'AX-210'] named=['AX-200', 'AX-210']  calls=1 tokens=871 2.38s
+        read products-and-parts#6
+        read products-and-parts#1
+        read products-and-parts#8
+        answer: The products that have no battery at all are the AX-210 and the AX-200.
+  Q7  RIGHT  expected=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells'] named=['BlueLink', 'Kestrel Audio', 'Portline', 'Sonic Parts', 'Volta Cells']  calls=2 tokens=1842 4.57s
+        read products-and-parts#3
+        read products-and-parts#2
+        read headphones-and-speakers#3
+        suppliers_of_product(AX-220 Pro) -> ["BlueLink", "Kestrel Audio", "Portline", "Sonic Parts", "Volta Cells"]
+        answer: The AX-220 Pro depends on the suppliers BlueLink, Kestrel Audio, Portline, Sonic Parts, and Volta Cells.
+  Q8  RIGHT  expected=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150'] named=['AX-210', 'AX-220 Pro', 'BX-100', 'BX-120', 'BX-150']  calls=2 tokens=1787 5.31s
+        read suppliers#5
+        read products-and-parts#6
+        read products-and-parts#8
+        products_affected_by_supplier(Kestrel Audio) -> ["AX-210", "AX-220 Pro", "BX-100", "BX-120", "BX-150"]
+        answer: The products that contain at least one part made by Kestrel Audio are the AX-210, AX-220 Pro, BX-100, BX-120, and BX-150.
+  Q9  WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1741 5.11s
+        read suppliers#4
+        read products-and-parts#6
+        read products-and-parts#8
+        products_affected_by_supplier(Portline) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use a part made by Portline are the AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+  Q10 RIGHT  expected=['AX-220 Pro'] named=['AX-220 Pro']  calls=2 tokens=1811 4.61s
+        read products-and-parts#3
+        read products-and-parts#6
+        read suppliers#5
+        products_using_all_parts(NC-9,LC-500) -> ["AX-220 Pro"]
+        answer: The product that uses both the NC-9 chip and the LC-500 cell is the AX-220 Pro.
+  Q11 WRONG  expected=['AX-200', 'AX-210', 'AX-220', 'AX-220 Pro'] named=[]  calls=1 tokens=839 2.6s
+        read quality-notices#1
+        read suppliers#2
+        read warranty#4
+        answer: The DR-40 drivers are part of the DR-40 product. Therefore, the DR-40 product could be affected.
+  Q12 RIGHT  expected=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150'] named=['AX-210', 'AX-220', 'AX-220 Pro', 'AX-300', 'BX-150']  calls=2 tokens=1750 5.14s
+        read products-and-parts#8
+        read suppliers#4
+        read products-and-parts#2
+        products_using_part(UC-2) -> ["AX-210", "AX-220", "AX-220 Pro", "AX-300", "BX-150"]
+        answer: The products that use the UC-2 USB-C module are the AX-210, AX-220, AX-220 Pro, AX-300, and BX-150.
+
+PART 2  both  on 6 text questions
+  Q1  RIGHT  calls=1 tokens=859 2.84s
+        read headphones-and-speakers#7
+        read products-and-parts#7
+        read headphones-and-speakers#6
+        answer: The BX-120 is rated IPX7, which means it can survive being dropped in water for a short time and it floats, so it is waterproof.
+  Q2  RIGHT  calls=1 tokens=821 3.05s
+        read error-codes#8
+        read error-codes#9
+        read products-and-parts#7
+        answer: The DEL-2140 error means the address was incomplete, most often because the flat number or a landmark was missing. You should add the missing details from the tracking link before the next attempt.
+  Q3  RIGHT  calls=1 tokens=964 3.26s
+        read warranty#0
+        read products-and-parts#3
+        read product-care#0
+        answer: The warranty on the AX-220 Pro is 18 months, covering faults in the drivers, the battery, and the charging port.
+  Q4  RIGHT  calls=1 tokens=900 3.42s
+        read payments#0
+        read error-codes#6
+        read returns-and-refunds#3
+        answer: No, you cannot pay cash for a 7,000 rupee order because the cash on delivery limit is ₹5,000. Orders above this amount require online payment.
+  Q5  RIGHT  calls=1 tokens=842 3.58s
+        read error-codes#11
+        read payments#2
+        read error-codes#9
+        answer: The error code ACC-1070 indicates your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again. Resetting your password won't remove the lock.
+  Q6  RIGHT  calls=1 tokens=870 2.0s
+        read headphones-and-speakers#5
+        read products-and-parts#5
+        read headphones-and-speakers#2
+        answer: The AX-300 weighs 310 grams.
+
+summary (model calls, tokens and seconds are averages per question)
+  relationship both          right  9/12   all named  9/12   model calls 1.8   tokens  1635   seconds 4.9
+  text both                  right  6/6   model calls 1.0   tokens   876   seconds 3.0

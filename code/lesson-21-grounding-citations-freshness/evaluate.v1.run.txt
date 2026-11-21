@@ -1,0 +1,167 @@
+indexed 62 sections
+
+PART 1  plain
+  Q1  STALE [changed]  read: faq#0 (2025-03-10), faq#1 (2025-03-10), warranty#0 (2026-11-01)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: Yes, the AX-220 is covered for a year, 12 months from the delivery date.
+  Q2  RIGHT [changed]  read: faq#1 (2025-03-10), warranty#0 (2026-11-01), faq#0 (2025-03-10)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The AX-220 Pro is covered for 24 months from the delivery date, as stated in the warranty information.
+  Q3  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), warranty#2 (2026-11-01)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: Yes, wired headphones like the AX-200 have a warranty. The AX-200 is covered for 12 months from delivery.
+  Q4  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: Shipping is free on every order above ₹499 according to the FAQ, but from 1 November 2026, shipping is free on orders above ₹999.
+  Q5  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The shipping fee for a 700 rupee order is ₹59.
+  Q6  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), headphones-and-speakers#0 (2026-06-02)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The AX-200 wired headphone has a 12-month warranty from the delivery date, covering faults in the drivers, the battery, and the charging port.
+  Q7  RIGHT [same]  read: error-codes#8 (2026-06-02), error-codes#9 (2026-06-02), error-codes#1 (2026-06-02)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: DEL-2140 means the address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt.
+  Q8  RIGHT [same]  read: payments#0 (2026-06-02), returns-and-refunds#3 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: No, you cannot pay cash for a ₹7,000 order. Cash on delivery is only available for orders up to ₹5,000, and for higher amounts, you must pay online.
+  Q9  RIGHT [same]  read: error-codes#11 (2026-06-02), payments#2 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The ACC-1070 error means your account is locked for one hour after five failed sign-in attempts. Wait for the hour to pass and then try signing in again. Resetting your password does not remove the lock.
+  Q10 RIGHT [same]  read: headphones-and-speakers#7 (2026-06-02), faq#0 (2025-03-10), headphones-and-speakers#6 (2026-06-02)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The BX-120 is rated IPX7, which means it can survive being dropped in water for a short time and it floats.
+  Q11 RIGHT [not_there]  read: error-codes#9 (2026-06-02), faq#3 (2025-03-10), faq#4 (2025-03-10)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The passages provided do not contain information about shipping to Nepal. I don't know.
+  Q12 WRONG [not_there]  read: faq#3 (2025-03-10), faq#0 (2025-03-10), shipping-and-delivery#1 (2026-11-01)
+        citations: {'cited': [], 'valid': 0, 'invalid': 0}
+        answer: The help-centre passages do not mention anything about a student discount.
+
+PART 1  cited
+  Q1  WRONG [changed]  read: faq#0 (2025-03-10), faq#1 (2025-03-10), warranty#0 (2026-11-01)
+        citations: {'cited': ['faq#0', 'warranty#0'], 'valid': 1, 'invalid': 1}
+        answer: Yes, the AX-220 is covered for a year. Sources: [faq#0] "The AX-220 wireless headphone is covered for a full year, 12 months from the day it is delivered." [warranty#0] "The AX-220, the wireless model, is now covered for 24 months."
+  Q2  STALE [changed]  read: faq#1 (2025-03-10), warranty#0 (2026-11-01), faq#0 (2025-03-10)
+        citations: {'cited': ['faq#1'], 'valid': 1, 'invalid': 0}
+        answer: The AX-220 Pro is covered for 18 months. Sources: [faq#1] "The AX-220 Pro is covered for 18 months, six months more than the AX-220, because of the noise cancelling electronics."
+  Q3  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), warranty#2 (2026-11-01)
+        citations: {'cited': ['faq#2', 'warranty#0'], 'valid': 2, 'invalid': 0}
+        answer: Yes, wired headphones have a warranty. The AX-200 wired headphone is covered for 12 months from delivery. Sources: [faq#2] "Yes. The AX-200 wired headphone is covered for 6 months from delivery." [warranty#0] "The AX-200, our wired model, is now covered for 12 months."
+  Q4  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': ['faq#3', 'shipping-and-delivery#1'], 'valid': 2, 'invalid': 0}
+        answer: Shipping is free on every order above ₹499 according to the FAQ, but from 1 November 2026, shipping is free on orders above ₹999. Sources: [faq#3] "Shipping is free on every order above ₹499. Below that there is a small flat fee of ₹49." [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999."
+  Q5  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 1, 'invalid': 0}
+        answer: The shipping fee for a 700 rupee order is ₹59. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout, whatever the weight and wherever it is going."
+  Q6  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), headphones-and-speakers#0 (2026-06-02)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: The AX-200 wired headphone is covered for 12 months from delivery. Sources: [warranty#0] "The AX-200, our wired model, is now covered for 12 months."
+  Q7  RIGHT [same]  read: error-codes#8 (2026-06-02), error-codes#9 (2026-06-02), error-codes#1 (2026-06-02)
+        citations: {'cited': ['error-codes#8'], 'valid': 1, 'invalid': 0}
+        answer: The DEL-2140 error means the address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt. Sources: [error-codes#8] "The address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt."
+  Q8  RIGHT [same]  read: payments#0 (2026-06-02), returns-and-refunds#3 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': ['payments#0'], 'valid': 1, 'invalid': 0}
+        answer: No, you cannot pay cash for a ₹7,000 order. Cash on delivery is only available for orders up to ₹5,000. Sources: [payments#0] "Above that amount the cash option is hidden at checkout, and you will need to pay online."
+  Q9  RIGHT [same]  read: error-codes#11 (2026-06-02), payments#2 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': ['error-codes#11'], 'valid': 1, 'invalid': 0}
+        answer: Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock. Sources: [error-codes#11] "Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock."
+  Q10 RIGHT [same]  read: headphones-and-speakers#7 (2026-06-02), faq#0 (2025-03-10), headphones-and-speakers#6 (2026-06-02)
+        citations: {'cited': ['headphones-and-speakers#7'], 'valid': 1, 'invalid': 0}
+        answer: The BX-120 is rated IPX7, so it survives being dropped in water for a short time. Sources: [headphones-and-speakers#7] "It is rated IPX7, so it survives being dropped in water for a short time, and it floats."
+  Q11 RIGHT [not_there]  read: error-codes#9 (2026-06-02), faq#3 (2025-03-10), faq#4 (2025-03-10)
+        citations: {'cited': ['faq#3', 'faq#4', 'error-codes#9'], 'valid': 3, 'invalid': 0}
+        answer: I don't know. Sources: [faq#3] "Shipping is free on every order above ₹499. Below that there is a small flat fee of ₹49." [faq#4] "Yes. You get a tracking link by SMS and email as soon as the order ships." [error-codes#9] "The package was damaged on its way to you and has been sent back to our warehouse. We ship a fresh one automatically and you don't need to do anything."
+  Q12 RIGHT [not_there]  read: faq#3 (2025-03-10), faq#0 (2025-03-10), shipping-and-delivery#1 (2026-11-01)
+        citations: {'cited': ['faq#3', 'shipping-and-delivery#1'], 'valid': 1, 'invalid': 1}
+        answer: I don't know. Sources: [faq#3] "Shipping is free on every order above ₹499. Below that there is a small flat fee of ₹49." [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout..."
+
+PART 1  dated
+  Q1  WRONG [changed]  read: faq#0 (2025-03-10), faq#1 (2025-03-10), warranty#0 (2026-11-01)
+        citations: {'cited': ['warranty#0', 'faq#0'], 'valid': 1, 'invalid': 1}
+        answer: Yes, the AX-220 is covered for a year. Sources: [warranty#0] "The AX-220, the wireless model, is now covered for 24 months..." [faq#0] "The AX-220 wireless headphone is covered for a full year, 12 months from the day it is delivered."
+  Q2  RIGHT [changed]  read: faq#1 (2025-03-10), warranty#0 (2026-11-01), faq#0 (2025-03-10)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: The AX-220 Pro is covered for 24 months. Sources: [warranty#0] "The AX-220, the wireless model, is now covered for 24 months, and so is the AX-220 Pro with noise cancelling."
+  Q3  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), warranty#2 (2026-11-01)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: Yes, wired headphones have a warranty. The AX-200 wired headphone is covered for 12 months from delivery. Sources: [warranty#0] "From 1 November 2026, every headphone has a longer warranty. The AX-200, our wired model, is now covered for 12 months."
+  Q4  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 1, 'invalid': 0}
+        answer: Shipping is free on orders above ₹999. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999."
+  Q5  RIGHT [changed]  read: faq#3 (2025-03-10), shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 1, 'invalid': 0}
+        answer: The shipping fee for a 700 rupee order is ₹59. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout, whatever the weight and wherever it is going."
+  Q6  RIGHT [changed]  read: faq#2 (2025-03-10), warranty#0 (2026-11-01), headphones-and-speakers#0 (2026-06-02)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: The AX-200 wired headphone is covered for 12 months from delivery. Sources: [warranty#0] "From 1 November 2026, every headphone has a longer warranty. The AX-200, our wired model, is now covered for 12 months."
+  Q7  RIGHT [same]  read: error-codes#8 (2026-06-02), error-codes#9 (2026-06-02), error-codes#1 (2026-06-02)
+        citations: {'cited': ['error-codes#8'], 'valid': 1, 'invalid': 0}
+        answer: The DEL-2140 error means the address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt. Sources: [error-codes#8] "The address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt."
+  Q8  RIGHT [same]  read: payments#0 (2026-06-02), returns-and-refunds#3 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': ['payments#0'], 'valid': 1, 'invalid': 0}
+        answer: No, you cannot pay cash for a ₹7,000 order. Cash on delivery is only available for orders up to ₹5,000. Sources: [payments#0] "Above that amount the cash option is hidden at checkout, and you will need to pay online."
+  Q9  RIGHT [same]  read: error-codes#11 (2026-06-02), payments#2 (2026-06-02), faq#4 (2025-03-10)
+        citations: {'cited': ['error-codes#11'], 'valid': 1, 'invalid': 0}
+        answer: Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock. Sources: [error-codes#11] "Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock."
+  Q10 RIGHT [same]  read: headphones-and-speakers#7 (2026-06-02), faq#0 (2025-03-10), headphones-and-speakers#6 (2026-06-02)
+        citations: {'cited': ['headphones-and-speakers#7'], 'valid': 1, 'invalid': 0}
+        answer: The BX-120 is rated IPX7, so it survives being dropped in water for a short time. Sources: [headphones-and-speakers#7] "It is rated IPX7, so it survives being dropped in water for a short time, and it floats."
+  Q11 RIGHT [not_there]  read: error-codes#9 (2026-06-02), faq#3 (2025-03-10), faq#4 (2025-03-10)
+        citations: {'cited': ['error-codes#9', 'faq#3', 'faq#4'], 'valid': 3, 'invalid': 0}
+        answer: I don't know. None of the provided help-centre passages mention shipping to Nepal. Sources: [error-codes#9] "The package was damaged on its way to you and has been sent back to our warehouse." [faq#3] "Shipping is free on every order above ₹499. Below that there is a small flat fee of ₹49." [faq#4] "Yes. You get a tracking link by SMS and email as soon as the order ships."
+  Q12 WRONG [not_there]  read: faq#3 (2025-03-10), faq#0 (2025-03-10), shipping-and-delivery#1 (2026-11-01)
+        citations: {'cited': ['faq#3', 'faq#0', 'shipping-and-delivery#1'], 'valid': 3, 'invalid': 0}
+        answer: None of the provided help-centre passages mention a student discount. Sources: [faq#3] "Shipping is free on every order above ₹499. Below that there is a small flat fee of ₹49." [faq#0] "Yes. The AX-220 wireless headphone is covered for a full year, 12 months from the day it is delivered." [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout, whatever the weight and wherever it is going."
+
+PART 1  max_age
+  Q1  STALE [changed]  read: warranty#0 (2026-11-01), headphones-and-speakers#3 (2026-06-02), headphones-and-speakers#2 (2026-06-02)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: Yes, the AX-220 is covered for 12 months. Sources: [warranty#0] "The AX-200, our wired model, is now covered for 12 months."
+  Q2  RIGHT [changed]  read: warranty#0 (2026-11-01), product-care#0 (2026-06-02), headphones-and-speakers#3 (2026-06-02)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: The warranty on the AX-220 Pro is 24 months. Sources: [warranty#0] "The AX-220, the wireless model, is now covered for 24 months, and so is the AX-220 Pro with noise cancelling."
+  Q3  RIGHT [changed]  read: warranty#0 (2026-11-01), warranty#2 (2026-11-01), exchanges#2 (2026-06-02)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: Yes, wired headphones have a warranty. The AX-200, our wired model, is now covered for 12 months. Sources: [warranty#0] "From 1 November 2026, every headphone has a longer warranty. The AX-200, our wired model, is now covered for 12 months."
+  Q4  RIGHT [changed]  read: shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02), cancellations#0 (2026-06-02)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 1, 'invalid': 0}
+        answer: Shipping is free on orders above ₹999. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999."
+  Q5  RIGHT [changed]  read: shipping-and-delivery#1 (2026-11-01), cancellations#2 (2026-06-02), shipping-and-delivery#2 (2026-11-01)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 0, 'invalid': 1}
+        answer: The shipping fee for a 700 rupee order is ₹59. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout..."
+  Q6  RIGHT [changed]  read: warranty#0 (2026-11-01), headphones-and-speakers#0 (2026-06-02), warranty#3 (2026-11-01)
+        citations: {'cited': ['warranty#0'], 'valid': 1, 'invalid': 0}
+        answer: The AX-200 has a warranty of 12 months. Sources: [warranty#0] "The AX-200, our wired model, is now covered for 12 months."
+  Q7  RIGHT [same]  read: error-codes#8 (2026-06-02), error-codes#9 (2026-06-02), error-codes#1 (2026-06-02)
+        citations: {'cited': ['error-codes#8'], 'valid': 1, 'invalid': 0}
+        answer: The DEL-2140 error means the address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt. Sources: [error-codes#8] "The address was incomplete, most often because the flat number or a landmark was missing. Add the missing details from the tracking link before the next attempt."
+  Q8  RIGHT [same]  read: payments#0 (2026-06-02), returns-and-refunds#3 (2026-06-02), error-codes#5 (2026-06-02)
+        citations: {'cited': ['payments#0'], 'valid': 1, 'invalid': 0}
+        answer: No, you cannot pay cash for a ₹7,000 order. Cash on delivery is only available for orders up to ₹5,000 at most pin codes, and above that amount, the cash option is hidden at checkout. Sources: [payments#0] "Above that amount the cash option is hidden at checkout, and you will need to pay online."
+  Q9  RIGHT [same]  read: error-codes#11 (2026-06-02), payments#2 (2026-06-02), error-codes#10 (2026-06-02)
+        citations: {'cited': ['error-codes#11'], 'valid': 1, 'invalid': 0}
+        answer: Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock. Sources: [error-codes#11] "Your account is locked for one hour after five failed sign-in attempts in a row. Wait for the hour to pass and then sign in again. Resetting the password doesn't remove the lock."
+  Q10 RIGHT [same]  read: headphones-and-speakers#7 (2026-06-02), headphones-and-speakers#6 (2026-06-02), headphones-and-speakers#4 (2026-06-02)
+        citations: {'cited': ['headphones-and-speakers#7'], 'valid': 1, 'invalid': 0}
+        answer: The BX-120 is rated IPX7, so it survives being dropped in water for a short time and floats. Sources: [headphones-and-speakers#7] "It is rated IPX7, so it survives being dropped in water for a short time, and it floats."
+  Q11 WRONG [not_there]  read: error-codes#9 (2026-06-02), payments#1 (2026-06-02), shipping-and-delivery#1 (2026-11-01)
+        citations: {'cited': ['shipping-and-delivery#1'], 'valid': 1, 'invalid': 0}
+        answer: We ship to Nepal. The shipping fee is ₹59 for orders below ₹999, and it is shown before you pay. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999. For anything below that, we add a flat shipping fee of ₹59 at checkout, whatever the weight and wherever it is going."
+  Q12 WRONG [not_there]  read: shipping-and-delivery#1 (2026-11-01), headphones-and-speakers#0 (2026-06-02), exchanges#1 (2026-06-02)
+        citations: {'cited': ['shipping-and-delivery#1', 'headphones-and-speakers#0', 'exchanges#1'], 'valid': 3, 'invalid': 0}
+        answer: We don't offer a student discount. Sources: [shipping-and-delivery#1] "From 1 November 2026, shipping is free on orders above ₹999." [headphones-and-speakers#0] "The AX-200 is our wired on-ear headphone." [exchanges#1] "If the new size or colour costs more, you pay the difference before the exchange is confirmed."
+
+PART 2  index built from the pages as they were before 1 November: 62 sections, 0.89 s
+  pages edited, index NOT refreshed:  WRONG  read: faq#0 (2025-03-10), faq#1 (2025-03-10), warranty#0 (2026-06-02)
+        answer: Yes, the AX-220 is covered for a year. Sources: [faq#0] "The AX-220 wireless headphone is covered for a full year, 12 months from the day it is delivered." [warranty#0] "The AX-220 is the wireless model and it is covered for 12 months."
+  refresh: kept 60, embedded 2 ['shipping-and-delivery#1', 'warranty#0'], removed ['shipping-and-delivery#1', 'warranty#0'], 0.03 s
+  after the refresh:                  WRONG  read: faq#0 (2025-03-10), faq#1 (2025-03-10), warranty#0 (2026-11-01)
+        answer: Yes, the AX-220 is covered for a year. Sources: [warranty#0] "The AX-220, the wireless model, is now covered for 24 months..." [faq#0] "The AX-220 wireless headphone is covered for a full year, 12 months from the day it is delivered."
+
+summary
+  plain    right 10/12   stale  1   wrong  1   answers with a citation  0/12   citations valid 0, invalid 0   tokens 286
+  cited    right 10/12   stale  1   wrong  1   answers with a citation 12/12   citations valid 16, invalid 2   tokens 330
+  dated    right 10/12   stale  0   wrong  2   answers with a citation 12/12   citations valid 16, invalid 1   tokens 404
+  max_age  right  9/12   stale  1   wrong  2   answers with a citation 12/12   citations valid 13, invalid 1   tokens 437
+  reindex  full build 62 sections 0.89 s; refresh embedded 2 of 62 in 0.03 s

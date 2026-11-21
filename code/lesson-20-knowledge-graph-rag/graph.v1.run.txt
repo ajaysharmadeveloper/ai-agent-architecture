@@ -1,0 +1,5 @@
+read 15 wiki sections, 3450 tokens
+extracted 41 edges, 40 of the 45 true edges
+wrong edges (1): [('AX-220', 'USES', 'NC-9')]
+missed edges (5): [('AX-220 Pro', 'USES', 'BT-53'), ('AX-220 Pro', 'USES', 'DR-40'), ('AX-220 Pro', 'USES', 'LC-500'), ('AX-220 Pro', 'USES', 'NC-9'), ('AX-220 Pro', 'USES', 'UC-2')]
+saved to graph.json

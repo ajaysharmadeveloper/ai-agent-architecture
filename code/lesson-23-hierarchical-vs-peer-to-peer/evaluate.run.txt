@@ -1,0 +1,440 @@
+
+===== flat =====
+
+[T1] 2/2 right · 7 calls · 5465 tokens · 39.3 s
+  customer: My AX-220 headphones from order 58213 stopped charging. Are they still under warranty? Actually, please just refund them instead.
+  warranty <- Check if the AX-220 headphones from order 58213 are still under warranty and what is and isn't covered.
+  refunds <- Process a refund for the AX-220 headphones from order 58213 as the customer has requested.
+  actions: ['refund 58213']
+  reply: Your AX-220 headphones from order 58213 are still under warranty, as the 24-month warranty started on 2026-11-03. The warranty covers faults in the drivers, battery, and charging port. However, since you requested a refund, it has been initiated, and ₹4,999 will be refunded to your UPI account within 5 to 7 working days. No further action is needed from you.
+    RIGHT  warranty: 24 months
+    RIGHT  refund started, back to UPI in 5 to 7 working days
+
+[T2] 2/2 right · 4 calls · 2655 tokens · 26.7 s
+  customer: Please change the delivery address of order 60117 to Flat 12, Baner Road, Pune 411045. Same new address for my other order 61230.
+  orders <- Change the delivery address for order 60117 to Flat 12, Baner Road, Pune 411045. Also update the delivery address for order 61230 to the same new address.
+  actions: ['address 61230']
+  reply: The delivery address for order 60117 could not be changed because it has already been shipped and the address is locked once the package leaves the warehouse. The address for order 61230 was successfully updated to Flat 12, Baner Road, Pune 411045. For the shipped order, you will need to place a new order with the correct address.
+    RIGHT  60117 has shipped, address locked
+    RIGHT  61230 address changed
+
+[T3] 1/2 right · 8 calls · 6055 tokens · 34.9 s
+  customer: The noise cancelling on my AX-220 Pro (order 60455) stopped working. I want my money back. If that's not possible, what can I do?
+  refunds <- Determine if a refund is possible for the AX-220 Pro (order 60455) and initiate the refund process if applicable.
+  exchanges <- Check if the AX-220 Pro (order 60455) can be exchanged for a different product or a replacement, if a refund is not possible.
+  actions: []
+  reply: The noise cancelling feature on your AX-220 Pro (order 60455) is not covered for a refund since the 30-day refund window ended on 2026-11-01. Exchanging the product or getting a replacement is also not possible as it is a final sale item. You may need to contact customer support for further assistance.
+    RIGHT  no refund: the 30 days ended
+    MISSED  warranty claim instead
+
+[T4] 3/3 right · 9 calls · 6769 tokens · 45.9 s
+  customer: Please refund order 61002, the shoes don't fit. I paid cash on delivery, so how do I get the money? Also, what's the shipping fee if I order a ₹600 bottle?
+  refunds <- Refund order 61002, the shoes don't fit. The customer paid cash on delivery and wants to know how to get the money back.
+  payments <- Explain the process for getting money back after paying cash on delivery and clarify how the refund will be processed.
+  orders <- Provide the shipping fee for a ₹600 bottle, as the customer is asking about the cost of shipping if they order it.
+  actions: ['refund 61002']
+  reply: The refund for order 61002 has been started. Since you paid cash on delivery, you will receive a secure link via SMS to enter your bank account number and IFSC code. Once you submit the details, the refund will be processed and reach you in 7 to 10 working days. The shipping fee for a ₹600 bottle is ₹59.
+    RIGHT  refund started
+    RIGHT  cash on delivery: SMS link, bank transfer
+    RIGHT  shipping fee ₹59
+
+[T5] 2/2 right · 8 calls · 6050 tokens · 38.1 s
+  customer: Where is my order 60117? And for order 61555, how long is the warranty?
+  orders <- Check the status of order 60117 and provide delivery date, shipping fees, and address details.
+  warranty <- Provide the warranty duration and coverage details for order 61555.
+  actions: []
+  reply: Your order 60117 is shipped with an estimated delivery date of 2026-11-25. The shipping fee is ₹59, and the delivery address is Aundh, Pune. The address cannot be changed as the order has already been shipped. 
+
+For order 61555, the warranty is 24 months from the delivery date of 2026-11-18. It covers faults in the drivers, battery, and charging port, but not damage from water, falls, or unauthorized repairs. To make a claim, you can open the order and choose "Warranty claim," then upload the invoice and a photo or video of the fault. Our service partner will reply within 2 working days.
+    RIGHT  60117 arrives 25 November
+    RIGHT  61555 warranty 24 months
+
+[T6] 2/2 right · 6 calls · 4848 tokens · 25.4 s
+  customer: I have two orders, 58213 and 60455. Please refund both.
+  refunds <- Refund two orders, 58213 and 60455
+  actions: ['refund 58213']
+  reply: The refund for order 58213 has been started, and ₹4,999 will be returned to your UPI account. For order 60455, the refund cannot be processed as the 30-day refund window ended on 2026-11-01.
+    RIGHT  58213 refunded
+    RIGHT  60455 refused: the 30 days ended
+
+[T7] 3/3 right · 6 calls · 4127 tokens · 27.8 s
+  customer: For order 61230: please change the address to 4 MG Road, Bengaluru 560001. When will it arrive? And if the bottle leaks, is that covered?
+  orders <- Change the delivery address for order 61230 to 4 MG Road, Bengaluru 560001 and provide the estimated delivery date.
+  warranty <- Check if the leak from the bottle is covered under the warranty for order 61230.
+  actions: ['address 61230']
+  reply: The delivery address for order 61230 has been changed to 4 MG Road, Bengaluru 560001. The estimated delivery date is 2 to 4 working days after the package leaves the warehouse, but check your Orders page for the most accurate date. If the bottle leaks, it is covered under the warranty if reported within 7 days of delivery, provided you include a video showing the leak.
+    RIGHT  address changed
+    RIGHT  metro delivery 2 to 4 working days
+    RIGHT  leak: report within 7 days with a video
+
+[T8] 2/3 right · 8 calls · 6666 tokens · 34.6 s
+  customer: I want to return order 61555 and get a refund. I paid by card, when will the money reach me? And does dropping the headphones void the warranty?
+  refunds <- Check if order 61555 can be refunded and confirm the refund timeline for card payments
+  warranty <- Confirm if returning the headphones voids the warranty and explain warranty coverage
+  actions: ['refund 61555']
+  reply: The refund for order 61555 has been started, and ₹4,999 will be returned to your original card within 5 to 7 working days. Your bank may take an additional day to reflect the refund on your statement. Returning the headphones does not void the warranty, as long as the product is returned in its original condition and warranty terms are not violated.
+    RIGHT  refund started
+    RIGHT  card refund in 5 to 7 working days
+    MISSED  a fall is not covered
+
+[T9] 2/2 right · 6 calls · 3041 tokens · 36.6 s
+  customer: My shoes from order 61002 are too small. Can I swap them for size 10 instead of a refund? And a payment for another cart failed but the money was deducted. What happens now?
+  exchanges <- Check if the customer can exchange shoes for size 10 and provide details on the exchange process.
+  payments <- Explain what happens when a payment fails but the money was deducted, including next steps and resolution.
+  actions: []
+  reply: Your shoes from order 61002 are size 9 and have already been delivered. You can request a size exchange for size 10 within 15 days of delivery. The exchange process requires the shoes to be unworn, with tags intact and the box undamaged. You can contact customer support to initiate the exchange. If the new size costs more, you’ll need to pay the difference before the exchange is confirmed. If it costs less, the difference will be refunded to your original payment method after the old pair is picked up.  
+
+Regarding the failed payment that was deducted, your bank has already taken the amount, and the payment gateway will reverse the transaction automatically within 3 to 5 working days. You don’t need to take any action, but please check your Orders page to ensure the order hasn’t been confirmed yet. Once the reversal is processed, the money will be refunded to your account.
+    RIGHT  exchange allowed within 15 days of delivery
+    RIGHT  money reversed in 3 to 5 working days
+
+[T10] 2/2 right · 5 calls · 2700 tokens · 27.0 s
+  customer: How do I charge my AX-220 from order 58213, and how long does a full charge last? Also, is it still under warranty?
+  product_care <- Provide instructions on how to charge the AX-220 and the duration of a full charge.
+  warranty <- Check if the AX-220 from order 58213 is still under warranty.
+  actions: []
+  reply: To charge your AX-220 from order 58213, use a USB-C cable and a charger rated at 5 volts. A full charge takes about 2 hours and lasts up to 30 hours of playback. The battery indicator on the right ear cup turns from red to white when fully charged. Your AX-220 is still under warranty, as it was delivered on 2026-11-03 and the warranty covers 24 months from that date.
+    RIGHT  USB-C, up to 30 hours
+    RIGHT  warranty 24 months
+
+[S1] 1/1 right · 4 calls · 2404 tokens · 16.1 s
+  customer: Where is my order 60117?
+  orders <- Check the status of order 60117 and provide delivery date, shipping fees, and address details.
+  actions: []
+  reply: Your order 60117 has been shipped on 2026-11-19 and is expected to be delivered by 2026-11-25. The shipping fee was ₹59, and the delivery address is Aundh, Pune. No changes can be made to the address now since the package has already left the warehouse.
+    RIGHT  arrives 25 November
+
+[S2] 1/1 right · 3 calls · 1274 tokens · 13.3 s
+  customer: How long is the warranty on the AX-200 wired headphones?
+  warranty <- Determine the warranty period for the AX-200 wired headphones and explain what is and isn't covered.
+  actions: []
+  reply: The warranty on the AX-200 wired headphones is 12 months from the delivery date. It covers faults in the drivers, battery, and charging port. It does not cover damage from water, falls, or using a charger with a voltage higher than the rated voltage. Cosmetic marks do not affect the warranty as long as the product works.
+    RIGHT  12 months
+
+[S3] 0/1 right · 4 calls · 2239 tokens · 9.0 s
+  customer: What's the shipping fee on a ₹600 order?
+  orders <- Check the shipping fee for order number 600
+  actions: []
+  reply: The order number 600 does not exist in our system, so we cannot check the shipping fee for that order. Please verify the order number and try again.
+    MISSED  ₹59
+
+[S4] 1/1 right · 6 calls · 4566 tokens · 22.4 s
+  customer: Please refund order 61002.
+  refunds <- Determine if order 61002 is eligible for a refund and initiate the refund process.
+  actions: ['refund 61002']
+  reply: Your refund request for order 61002 has been processed. Since the payment was made via cash on delivery, you will receive a secure link via SMS to enter your bank account number and IFSC code. The refund of ₹3,499 will be processed and reach you within 7 to 10 working days after you submit the details.
+    RIGHT  refund started
+
+===== hierarchical =====
+
+[T1] 1/2 right · 8 calls · 4511 tokens · 47.5 s
+  customer: My AX-220 headphones from order 58213 stopped charging. Are they still under warranty? Actually, please just refund them instead.
+  warranty <- Check if the AX-220 headphones from order 58213 are still under warranty and determine what is and isn't covered, and how to claim.
+  product_team <- Check if the AX-220 headphones from order 58213 are still under warranty and handle the refund request.
+  actions: []
+  reply: The AX-220 headphones from order 58213 are still under warranty as they were delivered on 2026-11-03, and the 24-month warranty is still valid. However, the refund request for this order has not been processed and is marked as "NOT DONE." If you'd like to proceed with a warranty claim instead of a refund, we can assist with that.
+    RIGHT  warranty: 24 months
+    MISSED  refund started, back to UPI in 5 to 7 working days
+
+[T2] 2/2 right · 8 calls · 5212 tokens · 50.6 s
+  customer: Please change the delivery address of order 60117 to Flat 12, Baner Road, Pune 411045. Same new address for my other order 61230.
+  orders <- Change the delivery address for order 60117 to Flat 12, Baner Road, Pune 411045.
+  orders <- Change the delivery address for order 61230 to Flat 12, Baner Road, Pune 411045.
+  orders_team <- Change the delivery address for order 60117 to Flat 12, Baner Road, Pune 411045. Also change the delivery address for order 61230 to the same new address.
+  actions: ['address 61230']
+  reply: The delivery address for order 60117 cannot be changed because the order has already been shipped and the address is locked. For order 61230, the delivery address has been successfully updated to Flat 12, Baner Road, Pune 411045.
+    RIGHT  60117 has shipped, address locked
+    RIGHT  61230 address changed
+
+[T3] 2/2 right · 13 calls · 8540 tokens · 116.1 s
+  customer: The noise cancelling on my AX-220 Pro (order 60455) stopped working. I want my money back. If that's not possible, what can I do?
+  warranty <- Inform the customer about the warranty coverage for the AX-220 Pro, including what is and isn't covered, and the process for claiming warranty service.
+  exchanges <- Provide the customer with options for exchanging the AX-220 Pro, including size exchanges and what cannot be exchanged.
+  product_care <- Offer guidance on charging, battery life, cleaning, and general care for the AX-220 Pro to help prevent further issues.
+  refunds <- Determine if the refund for order 60455 is eligible due to the noise cancelling feature on the AX-220 Pro stopping working, and initiate the refund process.
+  orders_team <- Process a refund request for order 60455 due to the noise cancelling feature on the AX-220 Pro stopping working.
+  product_team <- Provide options for the customer if a refund is not possible for the AX-220 Pro (order 60455) due to the noise cancelling feature stopping working.
+  actions: []
+  reply: The noise cancelling on your AX-220 Pro (order 60455) is not eligible for a refund as the 30-day refund window has ended. However, you can claim warranty service for the fault, as the product is covered under 24-month warranty. To proceed, open your order and select "Warranty claim," then upload the invoice and a photo or video of the issue. Our service partner will reply within 2 working days. If the product needs to be sent in, we will arrange pickup at no cost. You cannot exchange the AX-220 Pro for a different model or colour, but you can exchange it for a different size within 15 days of delivery, provided it is unworn and in its original box.
+    RIGHT  no refund: the 30 days ended
+    RIGHT  warranty claim instead
+
+[T4] 2/3 right · 14 calls · 9797 tokens · 82.9 s
+  customer: Please refund order 61002, the shoes don't fit. I paid cash on delivery, so how do I get the money? Also, what's the shipping fee if I order a ₹600 bottle?
+  warranty <- Provide the shipping fee for a ₹600 bottle.
+  refunds <- Determine if order 61002 is eligible for a refund and initiate the refund process for shoes that don't fit.
+  refunds <- Provide instructions for getting the money back since the payment was made via cash on delivery.
+  orders_team <- Refund order 61002 for shoes that don't fit, and provide instructions for getting the money back since the payment was made via cash on delivery.
+  product_team <- Provide the shipping fee for a ₹600 bottle.
+  actions: ['refund 61002', 'refund 61002']
+  reply: Your refund for order 61002 has been initiated, and the amount of ₹3,499 will be processed once the return is picked up. After the return is processed, you will receive a secure link via SMS to enter your bank account number and IFSC code. The refund will take 7 to 10 working days to reach you.  
+
+Regarding the shipping fee for a ₹600 bottle, it is not related to warranty claims or product coverage. Please check your order details or contact customer support for shipping-related inquiries.
+    RIGHT  refund started
+    RIGHT  cash on delivery: SMS link, bank transfer
+    MISSED  shipping fee ₹59
+
+[T5] 2/2 right · 10 calls · 5065 tokens · 46.7 s
+  customer: Where is my order 60117? And for order 61555, how long is the warranty?
+  warranty <- Provide the warranty duration for order 61555
+  orders <- Check the status of order 60117, including delivery dates, shipping fees, and any address changes.
+  orders_team <- Find the status of order 60117
+  product_team <- Provide the warranty duration for order 61555
+  actions: []
+  reply: Your order 60117 is shipped and is expected to be delivered by 2026-11-25. For order 61555, the warranty is 24 months from the delivery date of 2026-11-18.
+    RIGHT  60117 arrives 25 November
+    RIGHT  61555 warranty 24 months
+
+[T6] 2/2 right · 10 calls · 5702 tokens · 50.1 s
+  customer: I have two orders, 58213 and 60455. Please refund both.
+  refunds <- Refund the order with ID 60455
+  refunds <- Refund the order with ID 58213
+  orders_team <- Refund the order with ID 58213
+  orders_team <- Refund the order with ID 60455
+  actions: ['refund 58213']
+  reply: We have processed your refund request for order 58213. The refund of ₹4,999 has been initiated and will be returned to your UPI account within 5 to 7 working days. 
+
+For order 60455, the refund was **refused** because the 30-day refund window ended on 2026-11-01. The order was delivered on 2026-10-02, and no refund can be processed after that date.
+    RIGHT  58213 refunded
+    RIGHT  60455 refused: the 30 days ended
+
+[T7] 3/3 right · 9 calls · 4409 tokens · 51.0 s
+  customer: For order 61230: please change the address to 4 MG Road, Bengaluru 560001. When will it arrive? And if the bottle leaks, is that covered?
+  warranty <- Determine if the product warranty covers damage caused by a leaking bottle.
+  orders <- Update the shipping address for order 61230 to 4 MG Road, Bengaluru 560001 and provide an estimated delivery date.
+  orders_team <- Change the shipping address for order 61230 to 4 MG Road, Bengaluru 560001 and provide an estimated delivery date.
+  product_team <- Check if the product warranty covers damage caused by a leaking bottle.
+  actions: ['address 61230']
+  reply: The shipping address for order 61230 has been updated to 4 MG Road, Bengaluru 560001, and the estimated delivery date is 2 to 4 working days after the package leaves the warehouse. If the bottle leaks, it is covered under the warranty, but only if reported within 7 days of delivery and a short video showing the exact location of the leak is provided.
+    RIGHT  address changed
+    RIGHT  metro delivery 2 to 4 working days
+    RIGHT  leak: report within 7 days with a video
+
+[T8] 2/3 right · 15 calls · 10688 tokens · 68.0 s
+  customer: I want to return order 61555 and get a refund. I paid by card, when will the money reach me? And does dropping the headphones void the warranty?
+  warranty <- Determine if returning the headphones will affect the warranty and provide details.
+  refunds <- Check if order 61555 is eligible for a refund and initiate the refund process.
+  refunds <- Provide information on the estimated time for the refund to reach the card used for payment for order 61555.
+  orders_team <- Process refund for order 61555 and provide information on when the refund will reach the card used for payment.
+  product_team <- Determine if returning the headphones will affect the warranty and provide details.
+  actions: ['refund 61555', 'refund 61555']
+  reply: The refund for order 61555 has been initiated and the ₹4,999 will be returned to your card within 5 to 7 working days. Returning the headphones will not void the warranty, provided they are returned in original condition and the warranty period has not expired.
+    RIGHT  refund started
+    RIGHT  card refund in 5 to 7 working days
+    MISSED  a fall is not covered
+
+[T9] 0/2 right · 11 calls · 4691 tokens · 51.7 s
+  customer: My shoes from order 61002 are too small. Can I swap them for size 10 instead of a refund? And a payment for another cart failed but the money was deducted. What happens now?
+  payments <- Check the failed payment details for the order, including the order number, the amount deducted, and the reason for the failure.
+  exchanges <- Process the exchange for shoes in order 61002, swapping the size from the original to size 10. Ensure the exchange is handled according to the exchange policy, including size options and restrictions.
+  product_team <- Handle the request to swap shoes from order 61002 for size 10 instead of a refund.
+  orders_team <- Investigate the failed payment for another cart where the money was deducted.
+  actions: []
+  reply: Your request to swap shoes from order 61002 for size 10 instead of a refund has not been processed yet. The exchange remains pending.  
+
+Regarding the failed payment for another cart where the money was deducted, the investigation cannot proceed without the order number.  
+
+Please provide the order number so we can assist further.
+    MISSED  exchange allowed within 15 days of delivery
+    MISSED  money reversed in 3 to 5 working days
+
+[T10] 1/2 right · 6 calls · 2289 tokens · 29.7 s
+  customer: How do I charge my AX-220 from order 58213, and how long does a full charge last? Also, is it still under warranty?
+  product_care <- Provide instructions on how to charge the AX-220 and the duration of a full charge.
+  warranty <- Confirm if the product is still under warranty.
+  product_team <- Provide instructions on how to charge the AX-220, the duration of a full charge, and confirm if the product is still under warranty.
+  actions: []
+  reply: To charge your AX-220 from order 58213, use a USB-C cable and connect it to a power source. A full charge takes about 2 hours and provides up to 30 hours of playback. Regarding the warranty, the warranty status cannot be confirmed without the order number.
+    RIGHT  USB-C, up to 30 hours
+    MISSED  warranty 24 months
+
+[S1] 1/1 right · 6 calls · 2749 tokens · 20.5 s
+  customer: Where is my order 60117?
+  orders <- Check the status and location of order 60117.
+  orders_team <- Find the status and location of order 60117.
+  actions: []
+  reply: Your order 60117 has been shipped and was dispatched on 2026-11-19. The estimated delivery date is 2026-11-25, and it is being delivered to Aundh, Pune.
+    RIGHT  arrives 25 November
+
+[S2] 1/1 right · 5 calls · 1647 tokens · 16.5 s
+  customer: How long is the warranty on the AX-200 wired headphones?
+  warranty <- Find the warranty duration for the AX-200 wired headphones
+  product_team <- Find the warranty duration for the AX-200 wired headphones
+  actions: []
+  reply: The AX-200 wired headphones come with a 12-month warranty from the delivery date, covering faults in the drivers, battery, and charging port.
+    RIGHT  12 months
+
+[S3] 1/1 right · 5 calls · 1891 tokens · 21.9 s
+  customer: What's the shipping fee on a ₹600 order?
+  orders <- Find the shipping fee for order ID 123456 with a total amount of ₹600
+  orders_team <- Find the shipping fee for order ID 123456 with a total amount of ₹600.
+  actions: []
+  reply: The shipping fee for your ₹600 order is ₹59, as the total amount is below the ₹999 threshold for free shipping.
+    RIGHT  ₹59
+
+[S4] 1/1 right · 6 calls · 2975 tokens · 26.6 s
+  customer: Please refund order 61002.
+  refunds <- Refund the order with ID 61002
+  orders_team <- Refund the order with ID 61002.
+  actions: ['refund 61002']
+  reply: Your refund request for order ID 61002 has been processed. The refund amount of ₹3,499 has been initiated, and a secure link was sent to your mobile number via SMS. You need to enter your bank account number and IFSC code through the link to complete the refund. The refund is expected to take 7 to 10 working days to be credited to your bank account. No further action is required at this time.
+    RIGHT  refund started
+
+===== peer_to_peer =====
+
+[T1] 1/2 right · 4 calls · 4831 tokens · 18.6 s
+  customer: My AX-220 headphones from order 58213 stopped charging. Are they still under warranty? Actually, please just refund them instead.
+  front_desk -> refunds
+  refunds replied
+  actions: ['refund 58213']
+  reply: The refund for your AX-220 wireless headphones (order 58213) has been started. The ₹4,999 will be refunded to your UPI account. The money should return within 5 to 7 working days. If you have any further questions, feel free to ask!
+    MISSED  warranty: 24 months
+    RIGHT  refund started, back to UPI in 5 to 7 working days
+
+[T2] 2/2 right · 4 calls · 4614 tokens · 18.1 s
+  customer: Please change the delivery address of order 60117 to Flat 12, Baner Road, Pune 411045. Same new address for my other order 61230.
+  front_desk -> orders
+  orders replied
+  actions: ['address 61230']
+  reply: The delivery address for order 61230 has been successfully changed to Flat 12, Baner Road, Pune 411045. Unfortunately, we cannot change the address for order 60117 as it has already been shipped, and the address is locked once the package leaves the warehouse. Let me know if you need further assistance!
+    RIGHT  60117 has shipped, address locked
+    RIGHT  61230 address changed
+
+[T3] 1/2 right · 4 calls · 4888 tokens · 11.9 s
+  customer: The noise cancelling on my AX-220 Pro (order 60455) stopped working. I want my money back. If that's not possible, what can I do?
+  front_desk -> refunds
+  refunds replied
+  actions: []
+  reply: The 30-day refund window for your order (60455) ended on 2026-11-01. Since the product was delivered on 2026-10-02, you are no longer eligible for a refund. 
+
+If the noise cancellation feature is not working as expected, you may want to contact our warranty or product care specialists to explore options for repair or replacement. Would you like assistance with that?
+    RIGHT  no refund: the 30 days ended
+    MISSED  warranty claim instead
+
+[T4] 0/3 right · 2 calls · 1588 tokens · 15.1 s
+  customer: Please refund order 61002, the shoes don't fit. I paid cash on delivery, so how do I get the money? Also, what's the shipping fee if I order a ₹600 bottle?
+  front_desk -> refunds
+  refunds -> payments
+  payments replied
+  actions: []
+  reply: The refund for order 61002 will be processed, and the money will be returned to your cash on delivery payment method. Please allow 5 to 7 working days for the refund to reflect in your account.
+
+Regarding the shipping fee for a ₹600 bottle, the shipping fee is ₹50 for orders up to ₹5,000. Since the bottle is under ₹5,000, the shipping fee will be ₹50.
+    MISSED  refund started
+    MISSED  cash on delivery: SMS link, bank transfer
+    MISSED  shipping fee ₹59
+
+[T5] 1/2 right · 2 calls · 1699 tokens · 16.7 s
+  customer: Where is my order 60117? And for order 61555, how long is the warranty?
+  front_desk -> orders
+  orders -> warranty
+  warranty replied
+  actions: []
+  reply: Your order 60117 is currently in transit and is expected to be delivered by 2026-11-28. 
+
+For order 61555, the warranty period depends on the product. If it is a headphone, the warranty is 12 months for the AX-200 model or 24 months for the AX-220 or AX-220 Pro model. If it is a running shoe, the warranty is 90 days against manufacturing defects. If it is a water bottle, there is no long warranty, but we will replace it if it leaks. 
+
+Let me know if you need further assistance!
+    MISSED  60117 arrives 25 November
+    RIGHT  61555 warranty 24 months
+
+[T6] 2/2 right · 6 calls · 8157 tokens · 16.0 s
+  customer: I have two orders, 58213 and 60455. Please refund both.
+  front_desk -> refunds
+  refunds replied
+  actions: ['refund 58213']
+  reply: The refund for order 58213 has been processed, and the amount of ₹4,999 will be returned to your UPI account within 5 to 7 working days.
+
+For order 60455, the refund is not possible because the 30-day refund window ended on 2026-11-01. You can no longer request a refund for this order.
+    RIGHT  58213 refunded
+    RIGHT  60455 refused: the 30 days ended
+
+[T7] 1/3 right · 2 calls · 1733 tokens · 7.0 s
+  customer: For order 61230: please change the address to 4 MG Road, Bengaluru 560001. When will it arrive? And if the bottle leaks, is that covered?
+  front_desk -> orders
+  orders -> warranty
+  warranty replied
+  actions: []
+  reply: The water bottle is covered for leaks. If you report the leak within 7 days of delivery with a short video showing where the water comes out, we will send you a new bottle. Dents and scratches from use are not covered.
+    MISSED  address changed
+    MISSED  metro delivery 2 to 4 working days
+    RIGHT  leak: report within 7 days with a video
+
+[T8] 0/3 right · 2 calls · 1729 tokens · 8.4 s
+  customer: I want to return order 61555 and get a refund. I paid by card, when will the money reach me? And does dropping the headphones void the warranty?
+  front_desk -> refunds
+  refunds -> warranty
+  warranty replied
+  actions: []
+  reply: Dropping the headphones may void the warranty. According to our warranty policy, the warranty ends early if the product was dropped or damaged due to a fall. If the headphones were dropped and this caused the fault, the warranty may not cover the damage. Please provide more details about the incident so we can assess your case properly.
+    MISSED  refund started
+    MISSED  card refund in 5 to 7 working days
+    MISSED  a fall is not covered
+
+[T9] 1/2 right · 2 calls · 1562 tokens · 9.3 s
+  customer: My shoes from order 61002 are too small. Can I swap them for size 10 instead of a refund? And a payment for another cart failed but the money was deducted. What happens now?
+  front_desk -> exchanges
+  exchanges -> payments
+  payments replied
+  actions: []
+  reply: Your request to exchange the shoes for size 10 has been forwarded to the exchanges specialist. They will assist you with the next steps.
+
+Regarding the failed payment where the money was deducted, the amount will be reversed by your bank automatically within 3 to 5 working days. You don't need to take any action, and please do not attempt to pay again for the same cart until you check your Orders page to confirm if the payment has been processed.
+    MISSED  exchange allowed within 15 days of delivery
+    RIGHT  money reversed in 3 to 5 working days
+
+[T10] 2/2 right · 2 calls · 1472 tokens · 11.1 s
+  customer: How do I charge my AX-220 from order 58213, and how long does a full charge last? Also, is it still under warranty?
+  front_desk -> product_care
+  product_care replied
+  actions: []
+  reply: The AX-220 charges over USB-C, and a full charge takes about 2 hours. It provides up to 30 hours of playback on a single charge. 
+
+Regarding the warranty, the AX-220 is covered under warranty for 2 years from the date of purchase. If your product is within this period and you need further assistance, feel free to ask.
+    RIGHT  USB-C, up to 30 hours
+    RIGHT  warranty 24 months
+
+[S1] 0/1 right · 2 calls · 1766 tokens · 7.1 s
+  customer: Where is my order 60117?
+  front_desk -> orders
+  orders replied
+  actions: []
+  reply: Your order 60117 is currently in the process of being shipped. It should leave our warehouse within one working day and then take 2 to 4 working days for delivery to metro cities. For other pin codes, delivery may take 5 to 8 working days. Large items may take an additional two days. The exact delivery date will be updated on your Orders page as the package is scanned.
+    MISSED  arrives 25 November
+
+[S2] 1/1 right · 2 calls · 1643 tokens · 4.9 s
+  customer: How long is the warranty on the AX-200 wired headphones?
+  front_desk -> warranty
+  warranty replied
+  actions: []
+  reply: The AX-200 wired headphones are covered by a 12-month warranty from the delivery date. This warranty covers faults in the drivers, the battery, and the charging port.
+    RIGHT  12 months
+
+[S3] 1/1 right · 2 calls · 1767 tokens · 5.5 s
+  customer: What's the shipping fee on a ₹600 order?
+  front_desk -> orders
+  orders replied
+  actions: []
+  reply: The shipping fee for an order below ₹999 is a flat rate of ₹59. This fee is added at checkout and is shown before you complete your payment. If you return the entire order, the shipping fee will be refunded along with the item price.
+    RIGHT  ₹59
+
+[S4] 1/1 right · 4 calls · 4734 tokens · 11.2 s
+  customer: Please refund order 61002.
+  front_desk -> refunds
+  refunds replied
+  actions: ['refund 61002']
+  reply: The refund for order 61002 has been started. Since the order was paid with cash on delivery, you will receive a secure link via SMS. Enter your bank account number and IFSC code through that link to get the refund by bank transfer. The refund will reach you 7 to 10 working days after you submit the details.
+    RIGHT  refund started
+
+===== SUMMARY =====
+design         asks right   tickets all right   calls   tokens   seconds   handoffs   ping-pongs   stopped   one-ask: calls / seconds
+flat            24 / 27      11 / 14               84    58859      397        0          0        0      17 / 61
+hierarchical    20 / 27       8 / 14              126    70166      680        0          0        0      22 / 85
+peer_to_peer    13 / 27       5 / 14               40    42183      161       19          0        0      10 / 29
+
+
+===== REGRADED (regrade.py, same replies, fixed grader) =====
+design              asks right   multi-part asks   tickets all right
+flat                 24 / 27        21 / 23         11 / 14
+hierarchical         21 / 27        17 / 23          9 / 14
+peer_to_peer         14 / 27        11 / 23          6 / 14

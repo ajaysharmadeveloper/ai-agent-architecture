@@ -1,0 +1,4 @@
+$ python agent.py "Where is my order 64410?"
+tools from MCP: ['orders_get_order', 'shipping_track_package', 'payments_refund']
+calls: ['shipping_track_package(64410)']
+reply: Your order 64410 is currently at the Andheri East delivery hub. It's on its way to you!

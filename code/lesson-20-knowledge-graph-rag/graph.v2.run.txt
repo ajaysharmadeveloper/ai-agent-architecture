@@ -1,0 +1,7 @@
+read 15 wiki sections, 4740 tokens
+extracted 40 edges, 40 of the 45 true edges
+wrong edges (0): []
+missed edges (5): [('AX-220 Pro', 'USES', 'BT-53'), ('AX-220 Pro', 'USES', 'DR-40'), ('AX-220 Pro', 'USES', 'LC-500'), ('AX-220 Pro', 'USES', 'NC-9'), ('AX-220 Pro', 'USES', 'UC-2')]
+part kinds (6): [('BT-53', 'Bluetooth module'), ('CB-35', 'cable'), ('LC-120', 'battery cell'), ('LC-500', 'battery cell'), ('LC-900', 'battery cell'), ('UC-2', 'USB-C module')]
+graph check: product AX-220 Pro has a section but no USES edges
+saved to graph.json
