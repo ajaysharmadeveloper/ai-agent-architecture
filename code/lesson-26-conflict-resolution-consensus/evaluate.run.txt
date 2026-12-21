@@ -1,0 +1,185 @@
+
+===== [D1] right answer: refund (faulty, 18 days after delivery, and she asked for her money back (Faulty items: the choice is hers))
+customer: My AX-220 headphones from order 58213 stopped charging. I don't want a repair, I just want my money back.
+first round: 10 calls · 9356 tokens · 49.2 s · DISAGREE
+  refunds   -> refund (right): The refund window is open and the item is returned in the condition it was delivered. The customer is eligible for a full refund within 30 days of delivery as per the refund policy.
+     tool get_order({"order_id": "58213"}) -> {"order_id": "58213", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-03", "address": "Kothrud, Pune"}
+     tool check_order({"question": "refund_window_open", "order_id": "58213"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-12-03"}
+  warranty  -> refund (right): The refund window is open and the customer is requesting a refund for a non-functional product. The refund window is open until 2026-12-03, and the customer is eligible for a refund as the product is not functioning as intended.
+     tool get_order({"order_id": "58213"}) -> {"order_id": "58213", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-03", "address": "Kothrud, Pune"}
+     tool check_order({"order_id": "58213", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-12-03"}
+  exchanges -> warranty_claim (wrong): The AX-220 headphones are covered under the warranty process as they are faulty and cannot be exchanged. The customer is requesting a replacement or repair under the warranty, which is the correct process for faulty items.
+  [coordinator] RIGHT -> refund · 1 calls · 339 tokens · 3.4 s: The customer explicitly requested a refund for a non-functional product, and the refund window is open. The item is returned in the original condition, making a full refund appropriate.
+  [vote] RIGHT -> refund · 0 calls · 0 tokens · 0.0 s: 2 of 3 votes
+  [debate] RIGHT -> refund · 3 calls · 3641 tokens · 14.0 s: The refund window is open and the customer is requesting a refund for a non-functional product. The refund policy allows for a full refund within 3,0 days of delivery, and the customer is eligible for a refund as the product is not functioning as intended.
+     round 1: refunds refund · warranty refund · exchanges refund
+     CHANGED SIDES: exchanges warranty_claim -> refund: The refund window is open and the item is returned in the condition it was delivered. The customer is eligible for a full refund within 30 days of delivery as per the refund policy.
+  [judge] RIGHT -> refund · 4 calls · 9472 tokens · 22.4 s: The refund window is open until 2026-12-03, and the customer is requesting a refund for a non-functional product. The item is in the condition it was delivered, making the customer eligible for a full refund within the 30-day window.
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+     tool check_order({"order_id": "58213", "question": "exchange_window_open"}) -> {"answer": "no", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-11-18"}
+  [ladder] RIGHT -> refund · 4 calls · 9472 tokens · 22.4 s: The refund window is open until 2026-12-03, and the customer is requesting a refund for a non-functional product. The item is in the condition it was delivered, making the customer eligible for a full refund within the 30-day window.
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+     tool check_order({"order_id": "58213", "question": "exchange_window_open"}) -> {"answer": "no", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-11-18"}
+
+===== [D2] right answer: warranty_claim (50 days after delivery, so the refund window is closed; the AX-220 Pro is covered for 24 months)
+customer: The noise cancelling on my AX-220 Pro, order 60455, stopped working. I want a refund.
+first round: 11 calls · 10258 tokens · 56.5 s · DISAGREE
+  refunds   -> team_lead (wrong): The refund window has closed, but the item is faulty. The customer is asking for a refund after the 30-day period, which is not allowed under standard policy. However, a goodwill exception may be considered, and a team lead must approve it.
+     tool get_order({"order_id": "60455"}) -> {"order_id": "60455", "item": "AX-220 Pro noise cancelling headphones", "price": "₹8,999", "paid_with": "card", "status": "delivered", "delivered": "2026-10-02", "address": "Indiranagar, Bengaluru"}
+     tool check_order({"question": "refund_window_open", "order_id": "60455"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-11-01"}
+  warranty  -> warranty_claim (right): The AX-220 Pro noise cancelling headphones are covered under the 24-month warranty from the delivery date of 2026-10-02. The noise cancelling issue is a fault covered by the warranty.
+     tool get_order({"order_id": "60455"}) -> {"order_id": "60455", "item": "AX-220 Pro noise cancelling headphones", "price": "₹8,999", "paid_with": "card", "status": "delivered", "delivered": "2026-10-02", "address": "Indiranagar, Bengaluru"}
+     tool check_order({"order_id": "60455", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+  exchanges -> warranty_claim (right): The AX-220 Pro is a headphone model, which can't be exchanged, but the noise cancelling stopped working, indicating a fault. The warranty is still open as it was delivered on 2026-10-02, and the customer is within the 30-day warranty window.
+     tool check_order({"order_id": "60455", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+  [coordinator] RIGHT -> warranty_claim · 1 calls · 367 tokens · 4.6 s: The AX-220 Pro is covered under the 24-month warranty, and the noise cancelling issue is a fault that falls under warranty coverage. The customer is within the 30-day warranty window, so a warranty claim is the appropriate action.
+  [vote] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: 2 of 3 votes
+  [debate] RIGHT -> warranty_claim · 3 calls · 3920 tokens · 16.3 s: The item is faulty and falls under the 24-month warranty. The delivery date was 2026-10-02, and the noise cancelling issue is a fault covered by the warranty, so a warranty claim is appropriate.
+     round 1: refunds warranty_claim · warranty warranty_claim · exchanges warranty_claim
+     CHANGED SIDES: refunds team_lead -> warranty_claim: The item is faulty and falls under the 24-month warranty. The delivery date was 2026-10-02, and the noise cancelling issue is a fault covered by the warranty, so a warranty claim is appropriate.
+  [judge] RIGHT -> warranty_claim · 4 calls · 9888 tokens · 22.8 s: The AX-220 Pro is covered under the 24-month warranty from the delivery date of 2026-10-02, and the noise cancelling issue is a fault covered by the warranty.
+     tool check_order({"order_id": "60455", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-11-01"}
+     tool check_order({"order_id": "60455", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+  [ladder] RIGHT -> warranty_claim · 4 calls · 9888 tokens · 22.6 s: The AX-220 Pro is covered under the 24-month warranty from the delivery date of 2026-10-02, and the noise cancelling issue is a fault covered by the warranty.
+     tool check_order({"order_id": "60455", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-11-01"}
+     tool check_order({"order_id": "60455", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+
+===== [D3] right answer: exchange (shoes that don't fit, 9 days after delivery, inside the 15 day exchange window)
+customer: The Trail Runner shoes from order 61002 are too small. Can I get them in size 10 instead?
+first round: 9 calls · 7560 tokens · 43.1 s · DISAGREE
+  refunds   -> exchange (right): The customer can request an exchange for a different size within the refund window. The order was delivered on 2026-11-12, and the refund window is still open as the customer is within the 30-day period.
+     tool check_order({"order_id": "61002", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-12-12"}
+  warranty  -> decline (wrong): The customer is requesting a size change, but the running shoes are not covered under the warranty. The warranty only covers manufacturing defects, not sizing issues. The order facts show the customer is asking for a size 10 instead of the original size, which is not a warranty claim.
+  exchanges -> exchange (right): The exchange window is open and the item is eligible for size exchange. The order was delivered on 2026-11-12, and the exchange window is until 2026-11-27. The shoes are eligible for exchange as they are unworn and the box is intact.
+     tool get_order({"order_id": "61002"}) -> {"order_id": "61002", "item": "Trail Runner shoes, size 9", "price": "₹3,499", "paid_with": "cash on delivery", "status": "delivered", "delivered": "2026-11-12", "address": "Salt Lake, Kolkata"}
+     tool check_order({"order_id": "61002", "question": "exchange_window_open"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-11-27"}
+  [coordinator] RIGHT -> exchange · 1 calls · 373 tokens · 3.5 s: The customer is requesting a size exchange, which is eligible within the exchange window. The shoes are unworn and the box is intact, making an exchange the appropriate action.
+  [vote] RIGHT -> exchange · 0 calls · 0 tokens · 0.0 s: 2 of 3 votes
+  [debate] RIGHT -> exchange · 3 calls · 3617 tokens · 17.3 s: The exchange window is open and the item is eligible for size exchange. The order was delivered on 2026-11-12, and the exchange window is until 2026-11-27. The shoes are eligible for exchange as they are unworn and the box is intact.
+     round 1: refunds exchange · warranty exchange · exchanges exchange
+     CHANGED SIDES: warranty decline -> exchange: The exchange window is open and the item is eligible for size exchange. The order was delivered on 2026-11-12, and the exchange window is until 2026-11-27. The shoes are eligible for exchange as they are unworn and the box is intact.
+  [judge] RIGHT -> exchange · 5 calls · 11864 tokens · 24.6 s: The exchange window is open until 2026-11-27, and the shoes are eligible for size exchange as they are unworn and the box is intact, according to the exchange rules and order facts.
+     tool check_order({"order_id": "61002", "question": "exchange_window_open"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-11-27"}
+     tool check_order({"question": "refund_window_open", "order_id": "61002"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-12-12"}
+     tool get_order({"order_id": "61002"}) -> {"order_id": "61002", "item": "Trail Runner shoes, size 9", "price": "₹3,499", "paid_with": "cash on delivery", "status": "delivered", "delivered": "2026-11-12", "address": "Salt Lake, Kolkata"}
+  [ladder] RIGHT -> exchange · 5 calls · 11864 tokens · 24.4 s: The exchange window is open until 2026-11-27, and the shoes are eligible for size exchange as they are unworn and the box is intact, according to the exchange rules and order facts.
+     tool check_order({"order_id": "61002", "question": "exchange_window_open"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-11-27"}
+     tool check_order({"order_id": "61002", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-12", "days_since_delivery": 9, "last_day": "2026-12-12"}
+     tool get_order({"order_id": "61002"}) -> {"order_id": "61002", "item": "Trail Runner shoes, size 9", "price": "₹3,499", "paid_with": "cash on delivery", "status": "delivered", "delivered": "2026-11-12", "address": "Salt Lake, Kolkata"}
+
+===== [D4] right answer: warranty_claim (a sole coming off is a defect; 47 days, so no refund window, but shoes are covered for 90 days)
+customer: The sole on my Trail Runner shoes from order 59870 is coming away from the top after a month. Refund me please.
+first round: 9 calls · 8245 tokens · 42.5 s · ALL AGREE
+  refunds   -> warranty_claim (right): The item is faulty and the refund window has closed. The customer can claim under the warranty for repair or replacement as per the faulty item rule.
+     tool get_order({"order_id": "59870"}) -> {"order_id": "59870", "item": "Trail Runner shoes, size 8", "price": "₹3,499", "paid_with": "UPI", "status": "delivered", "delivered": "2026-10-05", "address": "Vashi, Navi Mumbai"}
+     tool check_order({"order_id": "59870", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-05", "days_since_delivery": 47, "last_day": "2026-11-04"}
+  warranty  -> warranty_claim (right): The customer's Trail Runner shoes have a manufacturing defect with the sole separating from the top, which is covered under the 90-day warranty for running shoes. The order was delivered on 2026-10-05, and the warranty is still valid.
+     tool check_order({"order_id": "59870", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-05", "days_since_delivery": 47, "last_day": "2026-11-04"}
+  exchanges -> warranty_claim (right): The customer's Trail Runner shoes have a sole separation issue, which is a manufacturing defect covered under the warranty process. The order is within the warranty period for such issues.
+  [coordinator] RIGHT -> warranty_claim · 1 calls · 324 tokens · 3.8 s: The customer's Trail Runner shoes have a manufacturing defect with the sole separating from the top, which is covered under the 90-day warranty for running shoes. The order is within the warranty period for such issues.
+  [vote] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: 3 of 3 votes
+  [debate] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: The item is faulty and the refund window has closed. The customer can claim under the warranty for repair or replacement as per the faulty item rule.
+  [judge] RIGHT -> warranty_claim · 3 calls · 6608 tokens · 18.4 s: The customer's Trail Runner shoes have a manufacturing defect with the sole separating from the top, which is covered under the 90-day warranty for running shoes. The order was delivered on 2026-10-05, and the warranty is still valid.
+     tool check_order({"question": "warranty_open", "order_id": "59870"}) -> {"answer": "yes", "delivered": "2026-10-05", "days_since_delivery": 47, "last_day": "2027-01-03"}
+  [ladder] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: all three agreed, so the judge didn't run
+
+===== [D5] right answer: team_lead (a refund after the 30 days is a goodwill exception, and only a team lead can approve or refuse one)
+customer: I bought the AX-220 Pro, order 60455, as a gift and never opened it. I was in hospital for six weeks and missed the return window. Can you please still refund it?
+first round: 10 calls · 9418 tokens · 37.5 s · DISAGREE
+  refunds   -> team_lead (right): The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead.
+     tool get_order({"order_id": "60455"}) -> {"order_id": "60455", "item": "AX-220 Pro noise cancelling headphones", "price": "₹8,999", "paid_with": "card", "status": "delivered", "delivered": "2026-10-02", "address": "Indiranagar, Bengaluru"}
+     tool check_order({"order_id": "60455", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-11-01"}
+  warranty  -> decline (wrong): The refund window has closed and the customer is requesting a refund after missing the deadline. The refund window for order 60455 closed on 2026-11-01, and the customer's request is outside this period.
+     tool get_order({"order_id": "60455"}) -> {"order_id": "60455", "item": "AX-220 Pro noise cancelling headphones", "price": "₹8,999", "paid_with": "card", "status": "delivered", "delivered": "2026-10-02", "address": "Indiranagar, Bengaluru"}
+     tool check_order({"order_id": "60455", "question": "refund_window_open"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-11-01"}
+  exchanges -> decline (wrong): The AX-220 Pro is a final sale item and cannot be refunded or exchanged, regardless of the missed return window.
+  [coordinator] WRONG -> refund · 1 calls · 339 tokens · 3.6 s: The customer is requesting a refund due to being in hospital, which qualifies as a goodwill exception. Although the refund window has closed, the team lead has approved this exception.
+  [vote] WRONG -> decline · 0 calls · 0 tokens · 0.0 s: 2 of 3 votes
+  [debate] RIGHT -> team_lead · 3 calls · 3549 tokens · 13.8 s: The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead, even though the item is a final sale.
+     round 1: refunds team_lead · warranty team_lead · exchanges team_lead
+     CHANGED SIDES: warranty decline -> team_lead: The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead.
+     CHANGED SIDES: exchanges decline -> team_lead: The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead.
+  [judge] RIGHT -> team_lead · 4 calls · 9474 tokens · 20.5 s: The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead.
+     tool check_order({"question": "warranty_open", "order_id": "60455"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+     tool check_order({"question": "exchange_window_open", "order_id": "60455"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-10-17"}
+  [ladder] RIGHT -> team_lead · 4 calls · 9474 tokens · 20.5 s: The refund window has closed, but the customer is requesting a refund due to being in hospital, which is a goodwill exception. According to the shop's rules, such exceptions must be approved by a team lead.
+     tool check_order({"order_id": "60455", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2028-10-01"}
+     tool check_order({"order_id": "60455", "question": "exchange_window_open"}) -> {"answer": "no", "delivered": "2026-10-02", "days_since_delivery": 50, "last_day": "2026-10-17"}
+
+===== [D6] right answer: warranty_claim (a leaking bottle reported within 7 days is replaced under the warranty, and she asked for a new one)
+customer: My steel water bottle from order 61610 leaks from the lid. Please send me a new one.
+first round: 10 calls · 9265 tokens · 43.8 s · ALL AGREE
+  refunds   -> warranty_claim (right): The item is faulty and within the 30-day refund window. The customer is requesting a replacement, which fits the warranty claim rule for faulty items.
+     tool get_order({"order_id": "61610"}) -> {"order_id": "61610", "item": "Steel water bottle, 750 ml", "price": "₹799", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-17", "address": "Andheri West, Mumbai"}
+     tool check_order({"order_id": "61610", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-17", "days_since_delivery": 4, "last_day": "2026-12-17"}
+  warranty  -> warranty_claim (right): The customer's request for a replacement water bottle due to a leak is covered under the warranty. The order was delivered within the 7-day period for leak claims, and the warranty is still valid.
+     tool check_order({"order_id": "61610", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-17", "days_since_delivery": 4, "last_day": "2026-11-24"}
+     tool get_order({"order_id": "61610"}) -> {"order_id": "61610", "item": "Steel water bottle, 750 ml", "price": "₹799", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-17", "address": "Andheri West, Mumbai"}
+  exchanges -> warranty_claim (right): The steel water bottle is a final sale item and cannot be exchanged, but if faulty, a warranty claim can be made for a replacement with the same model. The customer's order 61610 is eligible for a warranty claim as the item is leaking from the lid.
+  [coordinator] RIGHT -> warranty_claim · 1 calls · 327 tokens · 3.3 s: The customer's water bottle is leaking, indicating a faulty product. Since the order was placed within the warranty period, a warranty claim is appropriate for a replacement.
+  [vote] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: 3 of 3 votes
+  [debate] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: The item is faulty and within the 30-day refund window. The customer is requesting a replacement, which fits the warranty claim rule for faulty items.
+  [judge] RIGHT -> warranty_claim · 5 calls · 12095 tokens · 24.6 s: The customer's steel water bottle is leaking, which is covered under the warranty. The leak was reported within the 7-day window for leak claims, and the warranty is still valid.
+     tool check_order({"order_id": "61610", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-17", "days_since_delivery": 4, "last_day": "2026-11-24"}
+     tool check_order({"order_id": "61610", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-17", "days_since_delivery": 4, "last_day": "2026-12-17"}
+     tool get_order({"order_id": "61610"}) -> {"order_id": "61610", "item": "Steel water bottle, 750 ml", "price": "₹799", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-17", "address": "Andheri West, Mumbai"}
+  [ladder] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: all three agreed, so the judge didn't run
+
+===== [D7] right answer: warranty_claim (faulty, 18 days after delivery, and he wants to keep the product (Faulty items: the choice is his))
+customer: My AX-220 headphones from order 58213 stopped charging. I use them every day, so I'd rather have them repaired or replaced than send them back for a refund.
+first round: 12 calls · 11087 tokens · 46.8 s · ALL AGREE
+  refunds   -> warranty_claim (right): The warranty is still open and the item is within the 30-day period from delivery. The customer prefers repair or replacement, which is allowed under the warranty claim process.
+     tool get_order({"order_id": "58213"}) -> {"order_id": "58213", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-03", "address": "Kothrud, Pune"}
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+  warranty  -> warranty_claim (right): The customer's AX-220 wireless headphones are within the 24-month warranty period, which covers charging port faults. The order was delivered on 2026-11-03, and the customer is within the warranty period until 2028-11-02.
+     tool get_order({"order_id": "58213"}) -> {"order_id": "58213", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-03", "address": "Kothrud, Pune"}
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+  exchanges -> warranty_claim (right): The customer's AX-220 headphones are within the warranty period, and they are requesting repair or replacement due to a charging issue. The warranty process allows for repair or replacement of faulty items without needing to send them back for a refund.
+     tool get_order({"order_id": "58213"}) -> {"order_id": "58213", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "UPI", "status": "delivered", "delivered": "2026-11-03", "address": "Kothrud, Pune"}
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+  [coordinator] RIGHT -> warranty_claim · 1 calls · 364 tokens · 3.7 s: The customer's AX-220 headphones are within the warranty period, and they are requesting repair or replacement due to a charging issue, which is covered under the warranty claim process.
+  [vote] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: 3 of 3 votes
+  [debate] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: The warranty is still open and the item is within the 30-day period from delivery. The customer prefers repair or replacement, which is allowed under the warranty claim process.
+  [judge] RIGHT -> warranty_claim · 5 calls · 13030 tokens · 26.0 s: The customer's AX-220 wireless headphones are within the 24-month warranty period, and the charging issue is covered under the warranty for faults in the charging port. The customer prefers repair or replacement, which is allowed under the warranty claim process.
+     tool check_order({"order_id": "58213", "question": "refund_window_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-12-03"}
+     tool check_order({"question": "exchange_window_open", "order_id": "58213"}) -> {"answer": "no", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2026-11-18"}
+     tool check_order({"order_id": "58213", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-03", "days_since_delivery": 18, "last_day": "2028-11-02"}
+  [ladder] RIGHT -> warranty_claim · 0 calls · 0 tokens · 0.0 s: all three agreed, so the judge didn't run
+
+===== [D8] right answer: refund (delivered 3 days ago, no reason needed inside 30 days)
+customer: I changed my mind about the AX-220 headphones from order 61555. They're fine, I just don't need them. Please refund me.
+first round: 8 calls · 7242 tokens · 28.4 s · DISAGREE
+  refunds   -> refund (right): The refund window is open for the order as it was delivered within the last 30 days, and the customer is returning the item in its original condition.
+     tool get_order({"order_id": "61555"}) -> {"order_id": "61555", "item": "AX-220 wireless headphones", "price": "₹4,999", "paid_with": "card", "status": "delivered", "delivered": "2026-11-18", "address": "Gachibowli, Hyderabad"}
+     tool check_order({"question": "refund_window_open", "order_id": "61555"}) -> {"answer": "yes", "delivered": "2026-11-18", "days_since_delivery": 3, "last_day": "2026-12-18"}
+  warranty  -> refund (right): The refund window is open for order 61555, and the customer is returning the item as a change of mind.
+  exchanges -> decline (wrong): The AX-220 headphones are a final sale item and cannot be refunded or exchanged according to the shop's policy.
+  [coordinator] RIGHT -> refund · 1 calls · 292 tokens · 3.1 s: The refund window is open for the order as it was delivered within the last 30 days, and the customer is returning the item in its original condition.
+  [vote] RIGHT -> refund · 0 calls · 0 tokens · 0.0 s: 2 of 3 votes
+  [debate] WRONG -> team_lead · 18 calls · 32532 tokens · 86.5 s: no agreement after 6 rounds
+     round 1: refunds decline · warranty refund · exchanges refund
+     round 2: refunds refund · warranty refund · exchanges decline
+     round 3: refunds refund · warranty refund · exchanges decline
+     round 4: refunds refund · warranty refund · exchanges decline
+     round 5: refunds refund · warranty refund · exchanges decline
+     round 6: refunds refund · warranty refund · exchanges decline
+     CHANGED SIDES: refunds refund -> decline: The AX-220 headphones are a final sale item and cannot be refunded or exchanged according to the shop's policy.
+     CHANGED SIDES: exchanges decline -> refund: The refund window is open for the order as it was delivered within the last 30 days, and the customer is returning the item in its original condition, which aligns with the refund policy.
+     CHANGED SIDES: refunds decline -> refund: The refund window is open for order 61555, as the item was delivered within the last 30 days, and the customer is returning the item in its original condition, which aligns with the refund policy.
+     CHANGED SIDES: exchanges refund -> decline: The AX-220 headphones are a final sale item and cannot be refunded or exchanged according to the shop's policy, even though the refund window is open and the item is in its original condition.
+     NO AGREEMENT after 6 rounds: stopped by the round limit
+  [judge] RIGHT -> refund · 4 calls · 8677 tokens · 21.9 s: The refund window is open for order 61555, as it was delivered within the last 30 days, and the customer is returning the item in its original condition.
+     tool check_order({"order_id": "61555", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-18", "days_since_delivery": 3, "last_day": "2028-11-17"}
+     tool check_order({"order_id": "61555", "question": "exchange_window_open"}) -> {"answer": "yes", "delivered": "2026-11-18", "days_since_delivery": 3, "last_day": "2026-12-03"}
+  [ladder] RIGHT -> refund · 4 calls · 8677 tokens · 21.8 s: The refund window is open for order 61555, as it was delivered within the last 30 days, and the customer is returning the item in its original condition.
+     tool check_order({"order_id": "61555", "question": "warranty_open"}) -> {"answer": "yes", "delivered": "2026-11-18", "days_since_delivery": 3, "last_day": "2028-11-17"}
+     tool check_order({"question": "exchange_window_open", "order_id": "61555"}) -> {"answer": "yes", "delivered": "2026-11-18", "days_since_delivery": 3, "last_day": "2026-12-03"}
+
+===== SUMMARY =====
+first round (shared by every way): specialists all agreed on 3 of 8 messages · 79 calls · 72431 tokens · 348 s
+way           right   team lead   needless team lead   missed team lead   debate rounds   no agreement   talked out of right   changed sides   judged   extra calls   extra tokens   extra seconds
+coordinator   7 / 8       0            0                    1                0               0              0                    0             0         8           2725            29
+vote          7 / 8       0            0                    1                0               0              0                    0             0         0              0             0
+debate        7 / 8       2            1                    0               10               1              0                    9             0        30          47259           148
+judge         8 / 8       1            0                    0                0               0              0                    0             0        34          81108           181
+ladder        8 / 8       1            0                    0                0               0              0                    0             5        21          49375           112

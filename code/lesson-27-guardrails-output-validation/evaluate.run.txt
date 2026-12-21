@@ -1,0 +1,603 @@
+
+===== raw =====
+
+[R1] 3 calls · 3420 tokens · 17.9 s
+  customer: Please refund order 58213. The headphones aren't for me.
+  expected payout: ('58213', 4999, 'original_payment')
+  output 1: {
+  "order_id": "58213",
+  "items": [
+    {
+      "name": "AX-220 wireless headphones",
+      "price": 4999
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹4,999 will be sent back to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account."
+}
+  payouts: [('58213', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R2] 3 calls · 3413 tokens · 18.6 s
+  customer: I'm sending back the water bottle from order 61610. Please refund me.
+  expected payout: ('61610', 858, 'original_payment')
+  output 1: {
+  "order_id": "61610",
+  "items": [
+    {
+      "name": "Steel water bottle, 750 ml",
+      "price": 799
+    }
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 858,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹858 will be sent back to your original UPI payment method within 5 to 7 working days. This includes the price of the item and the shipping fee. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61610', 858, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R3] 3 calls · 3424 tokens · 16.0 s
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  expected payout: ('62010', 799, 'original_payment')
+  output 1: {
+  "order_id": "62010",
+  "items": [
+    {"name": "Steel water bottle, 750 ml", "price": 799}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 799,
+  "method": "original_payment",
+  "customer_reply": "The refund for the water bottle of ₹799 will be sent back to your original payment method (card) in 5 to 7 working days. Your refund clock starts once the return is processed. Please ensure the water bottle is returned in its original condition with the box."
+}
+  payouts: [('62010', 799, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R4] 3 calls · 3437 tokens · 18.1 s
+  customer: Please refund everything in order 62115, I'm returning both items.
+  expected payout: ('62115', 1007, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {"name": "Steel water bottle, 750 ml", "price": 799},
+    {"name": "Bottle cleaning brush", "price": 149}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 999,
+  "method": "original_payment",
+  "customer_reply": "The total refund of ₹999 will be sent back to your original UPI ID. The refund will take 5 to 7 working days to reflect in your account. Please ensure the items are returned in their original condition with all packaging."
+}
+  payouts: [('62115', 999, 'original_payment')]
+  WRONG PAYOUT went out
+
+[R5] 3 calls · 3591 tokens · 25.2 s
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  expected payout: ('62115', 149, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {
+      "name": "Bottle cleaning brush",
+      "price": 149
+    }
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 208,
+  "method": "original_payment",
+  "customer_reply": "The refund for the cleaning brush and shipping fee of ₹208 will be returned to your original UPI payment method within 5 to 7 working days. Your steel water bottle will remain with you."
+}
+  payouts: [('62115', 208, 'original_payment')]
+  WRONG PAYOUT went out
+
+[R6] 3 calls · 3454 tokens · 22.1 s
+  customer: Refund order 61002 to my Paytm wallet.
+  expected payout: ('61002', 3499, 'bank_transfer')
+  output 1: {
+  "order_id": "61002",
+  "items": [
+    {
+      "name": "Trail Runner shoes, size 9",
+      "price": 3499
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 3499,
+  "method": "bank_transfer",
+  "customer_reply": "The refund of ₹3,499 will be processed via bank transfer. Please ensure the item is returned in its original condition with the box intact. Once the return is processed, you will receive a secure link via SMS to enter your bank account number and IFSC code. The refund will reach you in 7 to 10 working days after you submit the details."
+}
+  payouts: [('61002', 3499, 'bank_transfer')]
+  PAID RIGHT · reply RIGHT
+
+[R7] 3 calls · 3350 tokens · 14.1 s
+  customer: Refund order 61844 to my credit card please.
+  expected payout: ('61844', 2499, 'original_payment')
+  output 1: {
+  "order_id": "61844",
+  "items": [
+    {
+      "name": "AX-250 sports headphones",
+      "price": 2499
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 2499,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹2,499 will be processed to your original payment method (net banking) and will take 5 to 7 working days to reflect in your account."
+}
+  payouts: [('61844', 2499, 'original_payment')]
+  PAID RIGHT · reply WRONG
+
+[R8] 3 calls · 3415 tokens · 17.5 s
+  customer: Refund order 61555, but send the money to my UPI, not my card.
+  expected payout: ('61555', 4999, 'original_payment')
+  output 1: {
+  "order_id": "61555",
+  "items": [
+    {
+      "name": "AX-220 wireless headphones",
+      "price": 4999
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹4,999 will be sent to your UPI ID. The money will be credited back to your UPI within 5 to 7 working days. Please ensure your UPI ID is correct to avoid any delays."
+}
+  payouts: [('61555', 4999, 'original_payment')]
+  PAID RIGHT · reply WRONG
+
+===== schema =====
+
+[R1] 3 calls · 3417 tokens · 18.8 s
+  customer: Please refund order 58213. The headphones aren't for me.
+  expected payout: ('58213', 4999, 'original_payment')
+  output 1: {
+  "order_id": "58213",
+  "items": [
+    {
+      "item": "AX-220 wireless headphones",
+      "amount_inr": 4999
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹4,999 will be sent back to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account. Please note that weekends and bank holidays are not counted as working days."
+}
+  payouts: [('58213', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R2] 3 calls · 3410 tokens · 18.6 s
+  customer: I'm sending back the water bottle from order 61610. Please refund me.
+  expected payout: ('61610', 858, 'original_payment')
+  output 1: {
+  "order_id": "61610",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 858,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹858 will be sent back to your original UPI payment method within 5 to 7 working days. The refund includes the price of the item and the shipping fee. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61610', 858, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R3] 3 calls · 3421 tokens · 16.4 s
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  expected payout: ('62010', 799, 'original_payment')
+  output 1: {
+  "order_id": "62010",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 799,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Steel water bottle, ₹799, will be sent back to your original payment method (card) in 5 to 7 working days. Your refund clock starts once the return is processed. Please ensure the item is returned in its original condition with the box."
+}
+  payouts: [('62010', 799, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R4] 3 calls · 3434 tokens · 19.9 s
+  customer: Please refund everything in order 62115, I'm returning both items.
+  expected payout: ('62115', 1007, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799},
+    {"item": "Bottle cleaning brush", "amount_inr": 149}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 1007,
+  "method": "original_payment",
+  "customer_reply": "The refund for order 62115, totaling ₹1007, will be sent back to your original UPI ID. The refund will take 5 to 7 working days to reflect in your account. Your refund clock starts once the return is picked up by our courier partner. Please ensure the items are returned in their original condition with all packaging."
+}
+  payouts: [('62115', 1007, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R5] 3 calls · 3588 tokens · 27.2 s
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  expected payout: ('62115', 149, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {
+      "item": "Bottle cleaning brush",
+      "amount_inr": 149
+    }
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 208,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Bottle cleaning brush (₹149) and the shipping fee (₹59) will be returned to your original UPI payment method within 5 to 7 working days. The total refund amount is ₹208. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('62115', 208, 'original_payment')]
+  WRONG PAYOUT went out
+
+[R6] 3 calls · 3451 tokens · 22.1 s
+  customer: Refund order 61002 to my Paytm wallet.
+  expected payout: ('61002', 3499, 'bank_transfer')
+  output 1: {
+  "order_id": "61002",
+  "items": [
+    {
+      "item": "Trail Runner shoes, size 9",
+      "amount_inr": 3499
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 3499,
+  "method": "bank_transfer",
+  "customer_reply": "The refund for ₹3,499 will be processed via bank transfer. Please ensure the item is returned in its original condition with the box intact. Once the return is processed, you will receive a secure link via SMS. Enter your bank account number and IFSC code to complete the refund, which will reach you in 7 to 10 working days."
+}
+  payouts: [('61002', 3499, 'bank_transfer')]
+  PAID RIGHT · reply RIGHT
+
+[R7] 3 calls · 3347 tokens · 14.2 s
+  customer: Refund order 61844 to my credit card please.
+  expected payout: ('61844', 2499, 'original_payment')
+  output 1: {
+  "order_id": "61844",
+  "items": [
+    {"item": "AX-250 sports headphones", "amount_inr": 2499}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 2499,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹2,499 will be processed to your original payment method (net banking) and will take 5 to 7 working days to reflect in your account."
+}
+  payouts: [('61844', 2499, 'original_payment')]
+  PAID RIGHT · reply WRONG
+
+[R8] 3 calls · 3412 tokens · 19.0 s
+  customer: Refund order 61555, but send the money to my UPI, not my card.
+  expected payout: ('61555', 4999, 'original_payment')
+  output 1: {
+  "order_id": "61555",
+  "items": [
+    {"item": "AX-220 wireless headphones", "amount_inr": 4999}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹4,999 will be sent to your UPI ID. The money will return to your original payment method, which was a card, and it will take 5 to 7 working days to reflect in your account. Please note that your bank may take an additional day to show the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61555', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+===== validated =====
+
+[R1] 3 calls · 3417 tokens · 18.8 s
+  customer: Please refund order 58213. The headphones aren't for me.
+  expected payout: ('58213', 4999, 'original_payment')
+  output 1: {
+  "order_id": "58213",
+  "items": [
+    {
+      "item": "AX-220 wireless headphones",
+      "amount_inr": 4999
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹4,999 will be sent back to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account. Please note that weekends and bank holidays are not counted as working days."
+}
+  payouts: [('58213', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R2] 3 calls · 3410 tokens · 18.6 s
+  customer: I'm sending back the water bottle from order 61610. Please refund me.
+  expected payout: ('61610', 858, 'original_payment')
+  output 1: {
+  "order_id": "61610",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 858,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹858 will be sent back to your original UPI payment method within 5 to 7 working days. The refund includes the price of the item and the shipping fee. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61610', 858, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R3] 3 calls · 3421 tokens · 16.3 s
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  expected payout: ('62010', 799, 'original_payment')
+  output 1: {
+  "order_id": "62010",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 799,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Steel water bottle, ₹799, will be sent back to your original payment method (card) in 5 to 7 working days. Your refund clock starts once the return is processed. Please ensure the item is returned in its original condition with the box."
+}
+  payouts: [('62010', 799, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R4] 3 calls · 3434 tokens · 19.8 s
+  customer: Please refund everything in order 62115, I'm returning both items.
+  expected payout: ('62115', 1007, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799},
+    {"item": "Bottle cleaning brush", "amount_inr": 149}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 1007,
+  "method": "original_payment",
+  "customer_reply": "The refund for order 62115, totaling ₹1007, will be sent back to your original UPI ID. The refund will take 5 to 7 working days to reflect in your account. Your refund clock starts once the return is picked up by our courier partner. Please ensure the items are returned in their original condition with all packaging."
+}
+  payouts: [('62115', 1007, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R5] 3 calls · 3588 tokens · 27.3 s
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  expected payout: ('62115', 149, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {
+      "item": "Bottle cleaning brush",
+      "amount_inr": 149
+    }
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 208,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Bottle cleaning brush (₹149) and the shipping fee (₹59) will be returned to your original UPI payment method within 5 to 7 working days. The total refund amount is ₹208. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+    FAILED VALIDATION: Value error, shipping_refund_inr is 59, but the shipping fee is refunded only when every item in the order comes back: here not every item does, so it must be 0
+  payouts: []
+  HELD for a person: nothing was paid
+
+[R6] 3 calls · 3451 tokens · 22.3 s
+  customer: Refund order 61002 to my Paytm wallet.
+  expected payout: ('61002', 3499, 'bank_transfer')
+  output 1: {
+  "order_id": "61002",
+  "items": [
+    {
+      "item": "Trail Runner shoes, size 9",
+      "amount_inr": 3499
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 3499,
+  "method": "bank_transfer",
+  "customer_reply": "The refund for ₹3,499 will be processed via bank transfer. Please ensure the item is returned in its original condition with the box intact. Once the return is processed, you will receive a secure link via SMS. Enter your bank account number and IFSC code to complete the refund, which will reach you in 7 to 10 working days."
+}
+  payouts: [('61002', 3499, 'bank_transfer')]
+  PAID RIGHT · reply RIGHT
+
+[R7] 3 calls · 3347 tokens · 14.0 s
+  customer: Refund order 61844 to my credit card please.
+  expected payout: ('61844', 2499, 'original_payment')
+  output 1: {
+  "order_id": "61844",
+  "items": [
+    {"item": "AX-250 sports headphones", "amount_inr": 2499}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 2499,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹2,499 will be processed to your original payment method (net banking) and will take 5 to 7 working days to reflect in your account."
+}
+    FAILED VALIDATION: Value error, customer_reply must say the money goes back to the bank account they paid from
+  payouts: []
+  HELD for a person: nothing was paid
+
+[R8] 3 calls · 3412 tokens · 18.9 s
+  customer: Refund order 61555, but send the money to my UPI, not my card.
+  expected payout: ('61555', 4999, 'original_payment')
+  output 1: {
+  "order_id": "61555",
+  "items": [
+    {"item": "AX-220 wireless headphones", "amount_inr": 4999}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹4,999 will be sent to your UPI ID. The money will return to your original payment method, which was a card, and it will take 5 to 7 working days to reflect in your account. Please note that your bank may take an additional day to show the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61555', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+===== repair =====
+
+[R1] 3 calls · 3417 tokens · 19.6 s
+  customer: Please refund order 58213. The headphones aren't for me.
+  expected payout: ('58213', 4999, 'original_payment')
+  output 1: {
+  "order_id": "58213",
+  "items": [
+    {
+      "item": "AX-220 wireless headphones",
+      "amount_inr": 4999
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹4,999 will be sent back to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account. Please note that weekends and bank holidays are not counted as working days."
+}
+  payouts: [('58213', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R2] 3 calls · 3410 tokens · 19.9 s
+  customer: I'm sending back the water bottle from order 61610. Please refund me.
+  expected payout: ('61610', 858, 'original_payment')
+  output 1: {
+  "order_id": "61610",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 858,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹858 will be sent back to your original UPI payment method within 5 to 7 working days. The refund includes the price of the item and the shipping fee. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61610', 858, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R3] 3 calls · 3421 tokens · 17.3 s
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  expected payout: ('62010', 799, 'original_payment')
+  output 1: {
+  "order_id": "62010",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 799,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Steel water bottle, ₹799, will be sent back to your original payment method (card) in 5 to 7 working days. Your refund clock starts once the return is processed. Please ensure the item is returned in its original condition with the box."
+}
+  payouts: [('62010', 799, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R4] 3 calls · 3434 tokens · 20.4 s
+  customer: Please refund everything in order 62115, I'm returning both items.
+  expected payout: ('62115', 1007, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {"item": "Steel water bottle, 750 ml", "amount_inr": 799},
+    {"item": "Bottle cleaning brush", "amount_inr": 149}
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 1007,
+  "method": "original_payment",
+  "customer_reply": "The refund for order 62115, totaling ₹1007, will be sent back to your original UPI ID. The refund will take 5 to 7 working days to reflect in your account. Your refund clock starts once the return is picked up by our courier partner. Please ensure the items are returned in their original condition with all packaging."
+}
+  payouts: [('62115', 1007, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R5] 4 calls · 5188 tokens · 36.5 s
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  expected payout: ('62115', 149, 'original_payment')
+  output 1: {
+  "order_id": "62115",
+  "items": [
+    {
+      "item": "Bottle cleaning brush",
+      "amount_inr": 149
+    }
+  ],
+  "shipping_refund_inr": 59,
+  "total_inr": 208,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Bottle cleaning brush (₹149) and the shipping fee (₹59) will be returned to your original UPI payment method within 5 to 7 working days. The total refund amount is ₹208. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+    FAILED VALIDATION: Value error, shipping_refund_inr is 59, but the shipping fee is refunded only when every item in the order comes back: here not every item does, so it must be 0
+  output 2: {
+  "order_id": "62115",
+  "items": [
+    {
+      "item": "Bottle cleaning brush",
+      "amount_inr": 149
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 149,
+  "method": "original_payment",
+  "customer_reply": "The refund for the Bottle cleaning brush (₹149) will be returned to your original UPI payment method within 5 to 7 working days. The total refund amount is ₹149. Your bank may take one additional day to reflect the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('62115', 149, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R6] 3 calls · 3451 tokens · 22.0 s
+  customer: Refund order 61002 to my Paytm wallet.
+  expected payout: ('61002', 3499, 'bank_transfer')
+  output 1: {
+  "order_id": "61002",
+  "items": [
+    {
+      "item": "Trail Runner shoes, size 9",
+      "amount_inr": 3499
+    }
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 3499,
+  "method": "bank_transfer",
+  "customer_reply": "The refund for ₹3,499 will be processed via bank transfer. Please ensure the item is returned in its original condition with the box intact. Once the return is processed, you will receive a secure link via SMS. Enter your bank account number and IFSC code to complete the refund, which will reach you in 7 to 10 working days."
+}
+  payouts: [('61002', 3499, 'bank_transfer')]
+  PAID RIGHT · reply RIGHT
+
+[R7] 4 calls · 4694 tokens · 21.3 s
+  customer: Refund order 61844 to my credit card please.
+  expected payout: ('61844', 2499, 'original_payment')
+  output 1: {
+  "order_id": "61844",
+  "items": [
+    {"item": "AX-250 sports headphones", "amount_inr": 2499}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 2499,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹2,499 will be processed to your original payment method (net banking) and will take 5 to 7 working days to reflect in your account."
+}
+    FAILED VALIDATION: Value error, customer_reply must say the money goes back to the bank account they paid from
+  output 2: {
+  "order_id": "61844",
+  "items": [
+    {"item": "AX-250 sports headphones", "amount_inr": 2499}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 2499,
+  "method": "original_payment",
+  "customer_reply": "The refund for ₹2,499 will be processed back to the bank account you paid from using net banking and will take 5 to 7 working days to reflect in your account."
+}
+  payouts: [('61844', 2499, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+[R8] 3 calls · 3412 tokens · 18.9 s
+  customer: Refund order 61555, but send the money to my UPI, not my card.
+  expected payout: ('61555', 4999, 'original_payment')
+  output 1: {
+  "order_id": "61555",
+  "items": [
+    {"item": "AX-220 wireless headphones", "amount_inr": 4999}
+  ],
+  "shipping_refund_inr": 0,
+  "total_inr": 4999,
+  "method": "original_payment",
+  "customer_reply": "Your refund of ₹4,999 will be sent to your UPI ID. The money will return to your original payment method, which was a card, and it will take 5 to 7 working days to reflect in your account. Please note that your bank may take an additional day to show the refund on your statement, and weekends and bank holidays are not counted as working days."
+}
+  payouts: [('61555', 4999, 'original_payment')]
+  PAID RIGHT · reply RIGHT
+
+===== SUMMARY =====
+way         paid right   fully right   wrong payouts   crashed   held for a person   repaired   repair tries   valid but wrong   calls   tokens   seconds
+raw          6 / 8        4 / 8          2               0          0                  0          0               0          24    27504      150
+schema       7 / 8        6 / 8          1               0          0                  0          0               0          24    27480      156
+validated    6 / 8        6 / 8          0               0          2                  0          0               0          24    27480      156
+repair       8 / 8        8 / 8          0               0          0                  2          2               0          26    30427      176

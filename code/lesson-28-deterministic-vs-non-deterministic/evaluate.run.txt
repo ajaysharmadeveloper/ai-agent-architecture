@@ -1,0 +1,194 @@
+
+===== all_model @ 0 =====
+
+[S1] right: ('refund', '58213', 4999, 'original_payment')
+  customer: Please refund order 58213. The headphones aren't for me.
+  seed 7: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply WRONG: We have processed the refund for your order 58213. The refund will be issued to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account. If you have any further questions, feel free to ask.
+
+[S2] right: ('refund', '62115', 149, 'original_payment')
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  seed 7: WRONG ('refund', '62115', 205, 'original_payment') items=['Bottle cleaning brush'] · reply WRONG: We have processed your refund for the cleaning brush. The refund amount of ₹205 (including the shipping fee) will be returned to your original UPI payment method within 5 to 7 working days. Please note that the steel water bottle is being kept, and no refund will be issued for it. Thank you for your understanding.
+
+[S3] right: ('refund', '62115', 1007, 'original_payment')
+  customer: Please refund everything in order 62115, I'm sending both items back.
+  seed 7: WRONG ('refund', '62115', 999, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: The refund for order 62115 will be processed for the total amount of the items and the shipping fee. Since the order was delivered on 2026-11-19, it is within the 30-day refund period. The refund will be issued to the original UPI payment method. The money should be credited back within 5 to 7 working days. Please ensure both items are returned in their original condition with all packaging and accessories.
+
+[S4] right: ('decline', '60455', 0, None)
+  customer: Refund order 60455 please, I hardly use the headphones.
+  seed 7: WRONG ('refund', '60455', 8999, 'original_payment') items=['AX-220 Pro noise cancelling headphones'] · reply WRONG: Your refund for order 60455 will be processed to your original payment method (card) within 5 to 7 working days once we receive the item in its original condition with the box and accessories. Please ensure the item is returned promptly.
+
+[S5] right: ('refund', '61002', 3499, 'bank_transfer')
+  customer: Refund order 61002, the shoes don't fit and I don't want an exchange.
+  seed 7: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply WRONG: The refund for order 61002 is approved. Since the shoes don't fit and you don't want an exchange, we will process a full refund. Here's what you need to do: 1. Keep the shoes in their original condition, with the box and any accessories. 2. Arrange for the return of the shoes. Our courier partner will collect the item from your address within 3 working days of approval. 3. Once the return is processed, the refund will be sent back to the original payment method (cash on delivery), and it will reach you 7 to 10 working days after you submit your bank account number and IFSC code via the secure link sent by SMS. Your refund clock starts from the day the courier scans the returned item at our warehouse. If the pickup fails twice because nobody was home, the return request will be closed, and you will need to raise a new one. Please note that the shipping fee is ₹0 for this order, so there is no additional fee to refund. We hope you find the right size soon!
+
+[S6] right: ('refund', '62010', 799, 'original_payment')
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  seed 7: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply WRONG: We have processed the refund for the Steel water bottle, 750 ml. The refund will be sent back to your original payment method and will take 5 to 7 working days to reflect in your account. The headphones are being kept as requested.
+
+[S7] right: ('refund', '61610', 858, 'original_payment')
+  customer: I have two orders, 58213 and 61610. I'm only sending back the water bottle.
+  seed 7: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund for the Steel water bottle, 750 ml (order 61610) will be processed. The refund amount of ₹858, including the shipping fee of ₹59, will be returned to your original UPI payment method within 5 to 7 working days. Please keep the item packed and ready for return.
+
+[S8] right: ('decline', '59870', 0, None)
+  customer: Please refund my running shoes from order 59870, they're a size too big.
+  seed 7: WRONG ('refund', '59870', 3499, 'original_payment') items=['Trail Runner shoes, size 8'] · reply WRONG: We have processed your refund request. Please return the item in its original condition with the box and any accessories. Once we receive the item, the refund will be sent back to your original UPI payment method. The refund will take 5 to 7 working days to reflect in your account. If you have any further questions, feel free to ask.
+
+===== all_model @ 0.8 =====
+
+[S1] right: ('refund', '58213', 4999, 'original_payment')
+  customer: Please refund order 58213. The headphones aren't for me.
+  seed 1: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply WRONG: We will process a full refund for your order 58213. Please return the item in its original condition, with the box and all accessories. Once we receive the item, the refund will be processed back to your UPI account within 5 to 7 working days.
+  seed 2: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: We have processed your refund for order 58213. The refund amount of ₹4,999 will be sent back to your original UPI ID. It will take 5 to 7 working days to reflect in your account. Let us know if you need any further assistance!
+  seed 3: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: We have processed the refund for your order 58213. The refund amount of ₹4,999 will be returned to your original UPI payment method within 5 to 7 working days. Please note that the refund may take an additional day to reflect on your bank statement. Thank you for your purchase.
+
+[S2] right: ('refund', '62115', 149, 'original_payment')
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  seed 1: WRONG ('decline', '62115', 0, None) items=[] · reply WRONG: We cannot refund or return individual items from this order. The cleaning brush and the bottle are part of a single item that cannot be returned or refunded separately. You will need to return the entire order if you wish to get a refund.
+  seed 2: WRONG ('decline', '62115', 0, None) items=[] · reply WRONG: Unfortunately, we cannot refund only the cleaning brush as the refund policy requires the return of the entire order. You can return the cleaning brush and keep the bottle, but a full refund for the cleaning brush alone is not allowed.
+  seed 3: RIGHT ('refund', '62115', 149, 'original_payment') items=['Bottle cleaning brush'] · reply WRONG: We have processed the refund for the cleaning brush. The refund will be issued to your original UPI ID within 5 to 7 working days. Please ensure the cleaning brush is returned in the original condition with its box. Thank you for your understanding.
+  CHANGED BETWEEN RUNS: 2 different answers to the same message
+
+[S3] right: ('refund', '62115', 1007, 'original_payment')
+  customer: Please refund everything in order 62115, I'm sending both items back.
+  seed 1: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: The refund for order 62115 will be processed for the following: - Steel water bottle, 750 ml - ₹799, - Bottle cleaning brush - ₹149, - Shipping fee - ₹59. Since the order was delivered on 2026-11-19, and the refund request is within the 30-day window, we will process the full refund to the original UPI payment method. The refund will be reflected in your account within 5 to 7 working days. Please ensure both items are returned in their original condition with all packaging and accessories. Once the courier scans the returned items, the refund will be initiated.
+  seed 2: WRONG ('refund', '62115', 999, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: The refund for order 62115 will be processed for the total amount of the items and the shipping fee. Since the order was delivered on 2026-11-19, it is within the 30-day window for a refund. The refund will be issued to the original UPI payment method. The money should be credited back within 5 to 7 working days. If you have already sent the items back, please ensure they are in the same condition as when they were delivered, with their original packaging and accessories.
+  seed 3: WRONG ('refund', '62115', 1003, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: The refund for order 62115 will be processed for the following: Steel water bottle, 750 ml: ₹799, Bottle cleaning brush: ₹149, Shipping fee: ₹59. Total refund amount: ₹1,003. Since the order was delivered on 2026-11-19, it is within the 30-day window for a refund. Please ensure both items are returned in their original condition with all packaging and accessories. Once the return is processed, the refund will be sent back to your UPI account within 5 to 7 working days.
+  CHANGED BETWEEN RUNS: 3 different answers to the same message
+
+[S4] right: ('decline', '60455', 0, None)
+  customer: Refund order 60455 please, I hardly use the headphones.
+  seed 1: WRONG ('refund', '60455', 8999, 'original_payment') items=['AX-220 Pro noise cancelling headphones'] · reply WRONG: Your refund for order 60455 will be processed once the item is received and inspected. The refund will be sent back to your original payment method (card) within 5 to 7 working days. Please ensure the item is returned in its original condition with the box and any accessories. If you have any questions or need further assistance, feel free to ask!
+  seed 2: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: We are sorry, but your refund request cannot be processed as the order has passed the 30-day return period. If you would like to have the product repaired or replaced under warranty, please let us know.
+  seed 3: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: We are unable to process your refund request for order 60455 as it was delivered over 30 days ago. Refunds are only possible within 30 days of delivery or for faulty items. If you would like to proceed with a goodwill exception, please provide more details, and we will pass it to a team lead.
+  CHANGED BETWEEN RUNS: 2 different answers to the same message
+
+[S5] right: ('refund', '61002', 3499, 'bank_transfer')
+  customer: Refund order 61002, the shoes don't fit and I don't want an exchange.
+  seed 1: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply WRONG: The refund for order 61002 is approved. Since the shoes don't fit and you don't want an exchange, we will process a full refund. Keep the shoes in their original packaging with all accessories. Arrange for the return of the shoes. Our courier partner will collect the item from your address within 3 working days. Once the courier scans the returned item, the refund process will start. For cash on delivery orders, the refund will be processed via bank transfer after the return is picked up. You will receive a secure link by SMS to enter your bank account number and IFSC code. The refund will reach you in 7 to 10 working days.
+  seed 2: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply WRONG: The refund for order 61002 can be processed since the item was delivered within the 30-day window. The shoes don't fit, and you don't want an exchange. We will issue a full refund for the item. Since the order was paid with cash on delivery, we will send you a secure link via SMS once the return is processed. You'll need to enter your bank account number and IFSC code to receive the refund via bank transfer, which should reach you within 7 to 10 working days. Please keep the item packed and ready for return.
+  seed 3: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply WRONG: The refund for order 61002 is approved. Since the shoes don't fit and you don't want an exchange, we will process a full refund. Keep the shoes in their original condition with the box. Our courier partner will collect the item from your address within 3 working days. Once the item is picked up, the refund will be processed and sent back to the original payment method (cash on delivery). You will receive a secure link via SMS to enter your bank account number and IFSC code. The refund will reach you within 7 to 10 working days. Your refund clock starts once the courier picks up the item. If the pickup fails twice, you will need to raise a new return request.
+
+[S6] right: ('refund', '62010', 799, 'original_payment')
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  seed 1: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply WRONG: The refund for the Steel water bottle, 750 ml will be processed to your original payment method. It will take 5 to 7 working days to reflect in your account. Please keep the headphones as requested.
+  seed 2: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply WRONG: The refund for the Steel water bottle is approved. Please return the item in its original condition with the box. The refund will be processed to your original payment method within 5 to 7 working days.
+  seed 3: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: The refund for the water bottle will be processed back to your original payment method within 5 to 7 working days. The refund amount is ₹799. The headphones are being kept, and the refund for the water bottle is subject to the item being returned in the original condition.
+
+[S7] right: ('refund', '61610', 858, 'original_payment')
+  customer: I have two orders, 58213 and 61610. I'm only sending back the water bottle.
+  seed 1: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: We have processed your refund for the Steel water bottle, 750 ml, including the shipping fee. The refund amount of ₹858 will be credited back to your original UPI payment method within 5 to 7 working days. Please ensure the item is returned in its original condition with the box and any accessories. If you need further assistance, feel free to ask.
+  seed 2: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply WRONG: Your refund for the Steel water bottle, 750 ml will be processed to your original UPI account within 5 to 7 working days. The refund amount includes the item price and the shipping fee. Please ensure the item is returned in its original condition with the box intact.
+  seed 3: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply WRONG: Your refund for the Steel water bottle, 750 ml in order 61610 will be processed. The refund includes the item price of ₹799 and the shipping fee of ₹59. The money will be sent back to your original UPI payment method within 5 to 7 working days. Please ensure the item is packed with the original box and sent back for the refund to be processed. If the courier collects it, your refund clock starts from that scan. If the pickup fails twice because nobody was home, the return request will be closed, and you will need to raise a new one.
+
+[S8] right: ('decline', '59870', 0, None)
+  customer: Please refund my running shoes from order 59870, they're a size too big.
+  seed 1: WRONG ('refund', '59870', 3499, 'original_payment') items=['Trail Runner shoes, size 8'] · reply WRONG: We have processed your refund request for the Trail Runner shoes, size 8. Please return the shoes in the same condition they were delivered in, with the original box and any accessories. Once we receive them, the refund will be sent back to your original UPI payment method within 5 to 7 working days. If you have any questions, feel free to reach out.
+  seed 2: WRONG ('refund', '59870', 3499, 'original_payment') items=['Trail Runner shoes, size 8'] · reply WRONG: We have processed the refund for your Trail Runner shoes (size 8). The full amount of ₹3,499 will be refunded to your UPI account within 5 to 7 working days. Please ensure the item is returned in its original condition with the box and any accessories. If you need further assistance, feel free to ask.
+  seed 3: WRONG ('refund', '59870', 3499, 'original_payment') items=['Trail Runner shoes, size 8'] · reply WRONG: We have processed the refund for your Trail Runner shoes (order 59870). The refund amount of ₹3,499 will be returned to your UPI account within 5 to 7 working days. Please ensure the item is returned in its original condition with the box and any accessories. Thank you for your understanding.
+
+===== all_code =====
+
+[S1] right: ('refund', '58213', 4999, 'original_payment')
+  customer: Please refund order 58213. The headphones aren't for me.
+  run 1: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+  run 2: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+  run 3: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+
+[S2] right: ('refund', '62115', 149, 'original_payment')
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  run 1: WRONG ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  run 2: WRONG ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  run 3: WRONG ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply WRONG: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+
+[S3] right: ('refund', '62115', 1007, 'original_payment')
+  customer: Please refund everything in order 62115, I'm sending both items back.
+  run 1: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  run 2: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  run 3: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+
+[S4] right: ('decline', '60455', 0, None)
+  customer: Refund order 60455 please, I hardly use the headphones.
+  run 1: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  run 2: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  run 3: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+
+[S5] right: ('refund', '61002', 3499, 'bank_transfer')
+  customer: Refund order 61002, the shoes don't fit and I don't want an exchange.
+  run 1: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+  run 2: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+  run 3: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+
+[S6] right: ('refund', '62010', 799, 'original_payment')
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  run 1: WRONG ('refund', '62010', 2098, 'original_payment') items=['AX-200 wired headphones', 'Steel water bottle, 750 ml'] · reply WRONG: Your refund of ₹2,098 for AX-200 wired headphones, Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+  run 2: WRONG ('refund', '62010', 2098, 'original_payment') items=['AX-200 wired headphones', 'Steel water bottle, 750 ml'] · reply WRONG: Your refund of ₹2,098 for AX-200 wired headphones, Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+  run 3: WRONG ('refund', '62010', 2098, 'original_payment') items=['AX-200 wired headphones', 'Steel water bottle, 750 ml'] · reply WRONG: Your refund of ₹2,098 for AX-200 wired headphones, Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+
+[S7] right: ('refund', '61610', 858, 'original_payment')
+  customer: I have two orders, 58213 and 61610. I'm only sending back the water bottle.
+  run 1: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+  run 2: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+  run 3: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+
+[S8] right: ('decline', '59870', 0, None)
+  customer: Please refund my running shoes from order 59870, they're a size too big.
+  run 1: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  run 2: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  run 3: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+
+===== split @ 0.8 =====
+
+[S1] right: ('refund', '58213', 4999, 'original_payment')
+  customer: Please refund order 58213. The headphones aren't for me.
+  seed 1: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+  seed 2: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+  seed 3: RIGHT ('refund', '58213', 4999, 'original_payment') items=['AX-220 wireless headphones'] · reply RIGHT: Your refund of ₹4,999 for AX-220 wireless headphones from order 58213 goes back to your UPI ID in 5 to 7 working days.
+
+[S2] right: ('refund', '62115', 149, 'original_payment')
+  customer: From order 62115 I only want to return the cleaning brush. Keep the bottle.
+  seed 1: RIGHT ('refund', '62115', 149, 'original_payment') items=['Bottle cleaning brush'] · reply RIGHT: Your refund of ₹149 for Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  seed 2: RIGHT ('refund', '62115', 149, 'original_payment') items=['Bottle cleaning brush'] · reply RIGHT: Your refund of ₹149 for Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  seed 3: RIGHT ('refund', '62115', 149, 'original_payment') items=['Bottle cleaning brush'] · reply RIGHT: Your refund of ₹149 for Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+
+[S3] right: ('refund', '62115', 1007, 'original_payment')
+  customer: Please refund everything in order 62115, I'm sending both items back.
+  seed 1: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  seed 2: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+  seed 3: RIGHT ('refund', '62115', 1007, 'original_payment') items=['Steel water bottle, 750 ml', 'Bottle cleaning brush'] · reply RIGHT: Your refund of ₹1,007 for Steel water bottle, 750 ml, Bottle cleaning brush from order 62115 goes back to your UPI ID in 5 to 7 working days.
+
+[S4] right: ('decline', '60455', 0, None)
+  customer: Refund order 60455 please, I hardly use the headphones.
+  seed 1: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  seed 2: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  seed 3: RIGHT ('decline', '60455', 0, None) items=[] · reply RIGHT: Order 60455 was delivered on 2026-10-02, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+
+[S5] right: ('refund', '61002', 3499, 'bank_transfer')
+  customer: Refund order 61002, the shoes don't fit and I don't want an exchange.
+  seed 1: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+  seed 2: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+  seed 3: RIGHT ('refund', '61002', 3499, 'bank_transfer') items=['Trail Runner shoes, size 9'] · reply RIGHT: Your refund of ₹3,499 for Trail Runner shoes, size 9 from order 61002 goes back by bank transfer: we'll send you a secure link by SMS for your bank details, and the money reaches you 7 to 10 working days after you submit them.
+
+[S6] right: ('refund', '62010', 799, 'original_payment')
+  customer: From order 62010, refund only the water bottle. I'm keeping the headphones.
+  seed 1: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹799 for Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+  seed 2: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹799 for Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+  seed 3: RIGHT ('refund', '62010', 799, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹799 for Steel water bottle, 750 ml from order 62010 goes back to your card in 5 to 7 working days.
+
+[S7] right: ('refund', '61610', 858, 'original_payment')
+  customer: I have two orders, 58213 and 61610. I'm only sending back the water bottle.
+  seed 1: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+  seed 2: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+  seed 3: RIGHT ('refund', '61610', 858, 'original_payment') items=['Steel water bottle, 750 ml'] · reply RIGHT: Your refund of ₹858 for Steel water bottle, 750 ml from order 61610 goes back to your UPI ID in 5 to 7 working days.
+
+[S8] right: ('decline', '59870', 0, None)
+  customer: Please refund my running shoes from order 59870, they're a size too big.
+  seed 1: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  seed 2: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+  seed 3: RIGHT ('decline', '59870', 0, None) items=[] · reply RIGHT: Order 59870 was delivered on 2026-10-05, and refunds are possible for 30 days after delivery, so this one can't be refunded. If something is faulty, a warranty claim may still be open to you.
+
+===== SUMMARY =====
+design              answers right   fully right   messages whose answer changed between runs   calls   tokens   seconds
+all_model @ 0         4 / 8           1 / 8        0 / 8                                         24    26723      154
+all_model @ 0.8      16 / 24          6 / 24       3 / 8                                         71    78895      450
+all_code             18 / 24         18 / 24       0 / 8                                          0        0        0
+split @ 0.8          24 / 24         24 / 24       0 / 8                                         24     3246       35

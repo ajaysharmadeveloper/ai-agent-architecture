@@ -36,6 +36,11 @@ The `*.run.txt` files are the real runs you see in the videos, kept so you can c
 | 22 | Orchestrator Worker Pattern Explained | [code/lesson-22-orchestrator-worker](code/lesson-22-orchestrator-worker) |
 | 23 | Hierarchical vs Peer to Peer Agent Topologies | [code/lesson-23-hierarchical-vs-peer-to-peer](code/lesson-23-hierarchical-vs-peer-to-peer) |
 | 24 | Shared State vs Message Passing Between Agents | [code/lesson-24-shared-state-vs-message-passing](code/lesson-24-shared-state-vs-message-passing) |
+| 25 | Agent Handoffs and Task Decomposition Explained | [code/lesson-25-handoffs-task-decomposition](code/lesson-25-handoffs-task-decomposition) |
+| 26 | Conflict Resolution and Consensus Between Agents | [code/lesson-26-conflict-resolution-consensus](code/lesson-26-conflict-resolution-consensus) |
+| 27 | Guardrails for AI Agents: Output Validation | [code/lesson-27-guardrails-output-validation](code/lesson-27-guardrails-output-validation) |
+| 28 | Deterministic vs Non Deterministic Agent Steps | [code/lesson-28-deterministic-vs-non-deterministic](code/lesson-28-deterministic-vs-non-deterministic) |
+| 29 | Timeouts, Budgets and Loop Limits for AI Agents | [code/lesson-29-timeouts-budgets-loop-limits](code/lesson-29-timeouts-budgets-loop-limits) |
 <!-- lessons:end -->
 
 ## Stuck?
