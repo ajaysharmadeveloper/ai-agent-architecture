@@ -1,7 +1,7 @@
 """Run the eight refund requests on the local model through the four ways of treating the agent's output.
 
     python evaluate.py              # all four ways
-    python evaluate.py --only P3    # one message
+    python evaluate.py --only R5    # one message, R1 to R8
     python evaluate.py --mode raw   # one way
 
 Every number in the lesson comes from this file's output (evaluate.run.txt).
